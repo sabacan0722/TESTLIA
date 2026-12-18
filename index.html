@@ -1,102 +1,420 @@
 <!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#263b80"><title>TESTLIA</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TESTLIA｜学力テスト</title>
 <style>
-:root{--navy:#263b80;--blue:#526fe0;--ink:#17213d;--muted:#68728a;--line:#e5e9f2;--bg:#f5f7fc;--green:#16845b;--red:#b33b45}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
-button,input{font:inherit}button{cursor:pointer}.top{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 980px)/2));position:sticky;top:0;z-index:2}
-.brand{font-size:23px;font-weight:950;letter-spacing:.09em;color:var(--navy)}.wrap{width:min(100% - 32px,980px);margin:auto}
-.hero{margin:28px 0;padding:clamp(26px,5vw,48px);border-radius:24px;background:linear-gradient(120deg,#263b80,#526fe0);color:white}
-.hero h1{font-size:clamp(28px,5vw,42px);margin:0 0 10px}.hero p{line-height:1.8;color:#e9edff}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,28px);margin:18px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.btn{border:0;border-radius:12px;background:var(--navy);color:white;padding:13px 18px;font-weight:800}
-.btn.secondary{background:#edf1ff;color:var(--navy)}.btn:disabled{opacity:.5;cursor:not-allowed}
-input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;margin:6px 0 14px;background:white;color:var(--ink)}
-label{font-size:13px;font-weight:750}.muted{color:var(--muted);font-size:13px;line-height:1.7}.hidden{display:none!important}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
-.status{padding:10px 13px;border-radius:10px;background:#f0f3ff;color:var(--navy);font-size:13px;margin:12px 0}.error{background:#fff0f0;color:var(--red)}
-.subject{border:1px solid var(--line);border-radius:14px;background:white;padding:18px;text-align:left;color:var(--ink);width:100%;transition:.15s}
-.subject:hover{border-color:#9eaceb;transform:translateY(-1px)}.subject b{display:block;color:var(--navy);font-size:18px;margin-bottom:7px}.subject span{font-size:12px;color:var(--muted)}
-.tag{display:inline-block;border-radius:999px;background:#edf1ff;color:var(--navy);padding:5px 10px;font-size:12px;font-weight:800}
-.question{border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}.question h3{font-size:16px;line-height:1.7;margin:0 0 14px}
-.choice{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:11px;margin:8px 0;cursor:pointer}
-.choice:has(input:checked){border-color:var(--blue);background:#f3f5ff}.choice input{width:auto;margin:3px 0 0;accent-color:var(--blue)}
-.correct{color:var(--green);font-weight:800}.incorrect{color:var(--red);font-weight:800}
-.result-score{font-size:42px;font-weight:950;color:var(--navy)}footer{text-align:center;padding:28px;color:#929bb0;font-size:12px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.top{height:58px}}
-</style></head>
-<body>
-<header class="top"><div class="brand">TESTLIA</div><div id="header-user" class="muted">オンライン学力テスト</div></header>
-<main class="wrap">
-<section class="hero"><p style="letter-spacing:.15em;font-weight:800">LEARN · CHALLENGE · GROW</p><h1>学力を、見える力に。</h1><p>いつでも挑戦できる、あなたのためのオンラインテスト。</p></section>
-<section id="auth" class="panel"><h2 id="auth-title">TESTLIAにログイン</h2><p class="muted">アカウントを作成すると、受験履歴や成績を保存できるよ。</p><div id="message" class="status hidden"></div>
-<label for="email">メールアドレス</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com">
-<label for="password">パスワード（8文字以上）</label><input id="password" type="password" autocomplete="current-password" placeholder="パスワード">
-<div class="row"><button id="submit" class="btn" onclick="submitAuth()">ログイン</button><button id="toggle" class="btn secondary" onclick="toggleMode()">新規会員登録</button></div><p class="muted">登録後に確認メールが届いた場合は、メール内のリンクを開いてね。</p></section>
-
-<section id="dashboard" class="hidden">
-<div class="panel"><div class="row between"><div><p class="muted">MY PAGE</p><h2>ようこそ、TESTLIAへ！</h2></div><button class="btn secondary" onclick="signOut()">ログアウト</button></div><div id="profile-status" class="status"></div></div>
-<div id="home-view">
-<div class="panel"><p class="muted">SUBJECTS</p><h2>教科一覧</h2><p class="muted">受けたい教科を選んでね。各教科にサンプルテストを用意したよ。</p><div id="subjects" class="grid"></div></div>
-<div class="panel"><div class="row between"><h2>最近の受験履歴</h2><button class="btn secondary" onclick="loadHistory()">更新</button></div><div id="history"><p class="muted">履歴を読み込み中...</p></div></div>
-</div>
-<section id="test-view" class="panel hidden"></section>
-<section id="result-view" class="panel hidden"></section>
-</section>
-</main><footer>© TESTLIA · 学力を、見える力に。</footer>
-<script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const SUPABASE_URL='https://zhtfewegrbyqqnwjgfwm.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_S-ZVcotjVDP3lRyz6Be2bg_-zPte93W';
-const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const $=id=>document.getElementById(id);let mode='login',currentUser=null,currentSubject=null;
-const tests={
-'国語':{desc:'漢字・語句・読解の基礎',questions:[
-['「おだやか」の意味に最も近いものは？',['静かで落ち着いている','激しく動いている','とても急いでいる','大きな声を出す'],0,'「おだやか」は、静かで落ち着いている様子を表す言葉だよ。'],
-['「努力」の読み方は？',['どりょく','どうりょく','どりき','とうりょく'],0,'「努力」は「どりょく」と読むよ。'],
-['「原因」の反対に近い意味の言葉は？',['結果','理由','事情','目的'],0,'原因によって生じたものが「結果」だよ。'],
-['文章の内容を短くまとめたものを何という？',['要約','引用','比喩','対話'],0,'大切な内容を短くまとめることを要約というよ。'],
-['「山のように高い」の表現技法は？',['直喩','擬人法','倒置法','反復法'],0,'「ように」を使ってたとえる表現は直喩だよ。']]},
-'数学':{desc:'計算・方程式・図形の基礎',questions:[
-['12 + 8 × 3 の答えは？',['36','60','48','40'],0,'かけ算を先に計算するので、12 + 24 = 36。'],
-['x + 7 = 15 のとき、x は？',['8','7','22','9'],0,'両辺から7を引くと x = 8。'],
-['3² + 4² の値は？',['25','49','14','12'],0,'3²=9、4²=16なので、9+16=25。'],
-['三角形の内角の和は？',['180度','90度','270度','360度'],0,'三角形の内角の和はいつでも180度だよ。'],
-['1/2 + 1/4 の答えは？',['3/4','2/6','1/6','1/4'],0,'1/2を2/4にそろえると、2/4+1/4=3/4。']]},
-'英語':{desc:'単語・文法・基本表現',questions:[
-['「私は学生です」を表す英文は？',['I am a student.','I is a student.','I are student.','I student am.'],0,'Iにはbe動詞amを使うよ。'],
-['apple の複数形は？',['apples','applees','apple','applese'],0,'多くの名詞は語尾にsをつけて複数形にするよ。'],
-['「彼は毎日走ります」は？',['He runs every day.','He run every day.','He running every day.','He is run every day.'],0,'主語が三人称単数で現在形なので、runにsがつくよ。'],
-['good の比較級は？',['better','gooder','best','more good'],0,'goodの比較級は不規則変化でbetterだよ。'],
-['「あなたは犬が好きですか？」は？',['Do you like dogs?','Are you like dogs?','Does you like dogs?','You do like dogs?'],0,'一般動詞likeの疑問文はDo you ～?で始めるよ。']]},
-'理科':{desc:'生物・化学・物理・地学の基礎',questions:[
-['植物が光を利用して養分をつくるはたらきは？',['光合成','呼吸','蒸散','発酵'],0,'植物は光エネルギーを使って光合成を行うよ。'],
-['水の化学式は？',['H₂O','CO₂','O₂','NaCl'],0,'水は水素原子2個と酸素原子1個からできているよ。'],
-['力の大きさを表す単位は？',['ニュートン','ワット','ボルト','パスカル'],0,'力の単位はニュートン（N）だよ。'],
-['地球のまわりを回る天体は？',['月','太陽','火星','金星'],0,'月は地球の衛星だよ。'],
-['電流の単位は？',['アンペア','メートル','グラム','ジュール'],0,'電流の単位はアンペア（A）だよ。']]},
-'社会':{desc:'地理・歴史・公民の基礎',questions:[
-['日本の首都は？',['東京','京都','大阪','札幌'],0,'日本の首都は東京だよ。'],
-['日本で最も面積が大きい都道府県は？',['北海道','岩手県','長野県','新潟県'],0,'北海道は日本で最も面積が大きい都道府県だよ。'],
-['江戸幕府を開いた人物は？',['徳川家康','織田信長','豊臣秀吉','徳川吉宗'],0,'徳川家康が1603年に江戸幕府を開いたよ。'],
-['日本国憲法の三大原則に含まれないものは？',['財閥解体','国民主権','基本的人権の尊重','平和主義'],0,'三大原則は国民主権・基本的人権の尊重・平和主義だよ。'],
-['国会は何権を担当する機関？',['立法権','行政権','司法権','監督権'],0,'国会は法律を制定する立法権を担当するよ。']]}
+:root{--navy:#101b3d;--blue:#4968d8;--pale:#eef2ff;--ink:#202944;--muted:#69738b}*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}header{background:linear-gradient(120deg,#101b3d,#263e83);color:white;padding:22px max(18px,calc((100% - 900px)/2))}header b{font-size:22px;letter-spacing:2px}header small{display:block;color:#cbd5ff;margin-top:4px}main{max-width:900px;margin:22px auto;padding:0 14px}.panel{background:white;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #15234b0c}h1{font-size:22px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:14px}select,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #d8deed;background:white;color:var(--ink)}button{background:var(--blue);border:0;color:white;font-weight:700;cursor:pointer}.secondary{background:#e9edfa;color:#24376e}.controls{display:flex;gap:10px;flex-wrap:wrap}.controls select{flex:1;min-width:150px}.progress{height:8px;background:#e8ecf6;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:#4968d8;width:0}.q{padding:16px 0;border-top:1px solid #edf0f6}.q:first-child{border-top:0}.qtitle{font-weight:700;margin-bottom:10px;white-space:pre-wrap}.passage{background:#f5f7ff;border-left:4px solid #637ce0;padding:14px;border-radius:8px;line-height:1.8;margin:12px 0;white-space:pre-wrap}.options{display:grid;gap:8px}.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid #e1e6f1;border-radius:10px;padding:10px;cursor:pointer}.opt input{margin-top:5px}footer{text-align:center;color:#8790a5;font-size:12px;padding:20px}.hidden{display:none}.tag{display:inline-block;background:#edf1ff;color:#4058b5;padding:4px 9px;border-radius:20px;font-size:12px;margin-right:6px}#timer{font-size:18px;color:#4058b5;font-variant-numeric:tabular-nums}.result{font-size:28px;font-weight:800;color:#4058b5}.hint{background:#fff8e8;border-radius:10px;padding:11px;font-size:13px;color:#76551b;margin-top:12px}
+</style></head><body>
+<header><b>TESTLIA</b><small>中学生向けオンライン学力テスト</small></header><main>
+<section class="panel" id="setup"><h1>テストを選択</h1><p class="muted">学年・テストの種類と教科を選んで開始してください。</p>
+<div class="controls"><select id="level" onchange="updateSubjects()"><option value="1">中学1年レベル</option><option value="2">中学2年レベル</option><option value="3">中学3年レベル</option><option value="all">中学到達度テスト</option><option value="private">難関私立テスト</option></select><select id="subject"><option>英語</option><option>国語</option><option>数学</option><option>理科</option><option>社会</option></select><button onclick="start()">テスト開始</button></div><div class="hint" id="levelHint">中1の既存テスト形式を参考にした構成です。教科を選んでください。</div></section>
+<section class="panel hidden" id="exam"><div><span class="tag" id="tagLevel"></span><span class="tag" id="tagSubject"></span></div><h2 id="examTitle">テスト</h2><div class="controls" style="align-items:center;justify-content:space-between"><div class="muted" id="count"></div><strong id="timer" aria-live="polite">残り時間 --:--</strong></div><div class="progress"><span id="bar"></span></div><div id="questions"></div><div class="controls"><button class="secondary" onclick="back()">選択に戻る</button><button onclick="grade()">採点する</button></div></section>
+<section class="panel hidden" id="result"><h2>採点結果</h2><div class="result" id="score"></div><p id="feedback"></p><div id="review"></div><button onclick="restart()">もう一度受ける</button></section></main><footer>TESTLIA · 学力テスト</footer>
+<script>
+const Q=(q,opts,a,ex='')=>({q,opts,a,ex});
+const data={
+'1':{'英語':[
+{title:'A Day at the Park',passage:'Hello. My name is Emi. I live near a big park. I go there every Sunday with my brother. We play badminton and take pictures of flowers. Last Sunday, it was rainy, so we stayed home and read books. I want to visit the park next Sunday.',qs:[Q('Where does Emi live?',['Near a big park','Near a station','By the sea','Next to a school'],0),Q('When does Emi usually go to the park?',['Every Monday','Every Sunday','Every Saturday','Every day'],1),Q('What does she do with her brother?',['Play soccer','Cook lunch','Play badminton','Watch movies'],2),Q('Why did they stay home last Sunday?',['It was cold','It was rainy','The park was closed','Her brother was busy'],1),Q('What does Emi want to do next Sunday?',['Visit the park','Go shopping','Read at school','Meet her teacher'],0)]},
+{title:'My New Friend',passage:'I have a new friend. His name is Ken. He is from Osaka, but now he lives in Tokyo. He likes music and plays the guitar after school. I sometimes listen to his songs. He wants to be a musician in the future.',qs:[Q('Where is Ken from?',['Tokyo','Kyoto','Osaka','Nara'],2),Q('Where does he live now?',['Tokyo','Osaka','Kobe','Nagoya'],0),Q('What instrument does he play?',['Piano','Guitar','Drums','Flute'],1),Q('When does he play it?',['Before breakfast','At lunch','After school','At night only'],2),Q('What does Ken want to be?',['A teacher','A doctor','A cook','A musician'],3)]}]},
+'2':{
+'英語':[{title:'A Clean River Project',passage:'Last month, our class started a project to make the river near our town cleaner. At first, we thought the work would be easy. However, we found many plastic bottles and bags along the river. We worked in small groups and collected them. After that, we made posters to tell people why we should keep the river clean. A local shop put our posters in its window. I learned that small actions can make a difference when many people work together.',qs:[Q('What did the class start?',['A music festival','A river-cleaning project','A sports team','A school newspaper'],1),Q('What did students find near the river?',['Old books','Plastic bottles and bags','Many bicycles','Lost animals'],1),Q('How did they collect the trash?',['Alone','With their families','In small groups','With shop workers'],2),Q('Where were the posters displayed?',['At the station','In a shop window','In the gym','At the river'],1),Q('What did the writer learn?',['Projects are always easy','Only adults can help','Small actions matter when people work together','Posters are difficult to make'],2)]}]},
+'3':{'英語':[{title:'The Value of Asking Questions',passage:'When students do not understand something, some of them stay quiet because they are afraid of making mistakes. But asking questions is an important part of learning. A question can help not only the person who asks it but also classmates who have the same problem. Teachers cannot always know what every student is thinking. By asking clearly and listening to the answer, students can find what they need to study next. It is not necessary to ask a perfect question. The first step is simply to show what you do not understand.',qs:[Q('Why do some students stay quiet?',['They dislike school','They fear making mistakes','They have no classmates','They always understand'],1),Q('Who can benefit from a student’s question?',['Only the teacher','Only the student','The student and classmates','Nobody else'],2),Q('Why can’t teachers always help without questions?',['They do not prepare lessons','They cannot know every student’s thoughts','They do not like questions','They have no textbooks'],1),Q('What should students do after asking?',['Leave the classroom','Listen to the answer','Change the subject','Stop studying'],1),Q('What is the main idea?',['Questions are useful for learning','Perfect answers are most important','Students should study alone','Teachers should ask every question'],0)]}]},
+'all':{'英語':[{title:'Learning from Different Experiences',passage:'People sometimes think that learning happens only in classrooms. However, we can learn from many experiences. For example, talking with visitors from other countries can help us understand different ways of thinking. Helping at a local event teaches us how to cooperate with others. These experiences may not give us test scores, but they can change the way we see the world. What matters is not only how much information we remember, but also how we use what we have learned.',qs:[Q('Where does the passage say learning can happen?',['Only in classrooms','In many experiences','Only at home','Only on the Internet'],1),Q('What can talking with visitors help us understand?',['Different ways of thinking','How to get high scores','How to cook','How to drive'],0),Q('What can helping at an event teach?',['To work alone','To cooperate','To avoid people','To memorize dates'],1),Q('What may these experiences not give us?',['New ideas','Test scores','Friendships','Skills'],1),Q('What is important according to the passage?',['Remembering every word','Using what we have learned','Taking more tests','Studying only at school'],1)]}]},
+'private':{'英語':[{title:'Technology and Human Judgment',passage:'Technology is often praised for making decisions faster. Yet speed alone does not guarantee a good decision. A computer system can identify patterns in large amounts of data, but it may fail to recognize circumstances that were not represented in the data. Human judgment is therefore still necessary, not because people are always more accurate, but because they can question the assumptions behind a result. The most effective approach is not to choose between humans and machines, but to understand what each can and cannot do.',qs:[Q('What is the main point of the passage?',['Technology should replace people','Fast decisions are always correct','Human judgment and technology should be used with an understanding of their limits','Data is never useful'],2),Q('What may a computer system fail to recognize?',['Patterns in data','Circumstances missing from its data','Numbers','Repeated information'],1),Q('Why is human judgment still necessary?',['People never make mistakes','People can question assumptions','People work faster','People remember all data'],1),Q('What does “therefore” indicate?',['A contrast','A conclusion','An example','A question'],1),Q('Which best describes the author’s attitude?',['Completely against technology','Uncritically positive','Balanced and careful','Uninterested'],2)]}]}
 };
-function message(t,err=false){$('message').textContent=t;$('message').classList.remove('hidden');$('message').classList.toggle('error',err)}
-window.toggleMode=()=>{mode=mode==='login'?'signup':'login';$('auth-title').textContent=mode==='login'?'TESTLIAにログイン':'TESTLIAの新規会員登録';$('submit').textContent=mode==='login'?'ログイン':'登録する';$('toggle').textContent=mode==='login'?'新規会員登録':'ログインに戻る';$('message').classList.add('hidden')};
-window.submitAuth=async()=>{let email=$('email').value.trim(),password=$('password').value;if(!email||password.length<8){message('メールアドレスと8文字以上のパスワードを入力してね。',true);return}$('submit').disabled=true;try{let r=mode==='signup'?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});if(r.error)throw r.error;if(mode==='signup'&&!r.data.session)message('登録を受け付けたよ！確認メールのリンクを開いてからログインしてね。');else await showDashboard(r.data.user)}catch(e){message(e.message||'処理に失敗しました。',true)}finally{$('submit').disabled=false}};
-async function showDashboard(user){currentUser=user;$('auth').classList.add('hidden');$('dashboard').classList.remove('hidden');$('header-user').textContent=user.email;$('profile-status').textContent='ログイン中：'+user.email;renderSubjects();showHome();await loadHistory()}
-window.signOut=async()=>{await supabase.auth.signOut();currentUser=null;$('dashboard').classList.add('hidden');$('auth').classList.remove('hidden');$('header-user').textContent='オンライン学力テスト'};
-function renderSubjects(){$('subjects').innerHTML=Object.entries(tests).map(([name,t])=>`<button class="subject" onclick="openSubject('${name}')"><b>${name}</b><span>${t.desc}</span><br><span class="tag">サンプルテスト · 5問</span></button>`).join('')}
-function showHome(){$('home-view').classList.remove('hidden');$('test-view').classList.add('hidden');$('result-view').classList.add('hidden')}
-window.openSubject=(name)=>{currentSubject=name;const t=tests[name];$('home-view').classList.add('hidden');$('result-view').classList.add('hidden');$('test-view').classList.remove('hidden');$('test-view').innerHTML=`<div class="row between"><span class="tag">${name}</span><button class="btn secondary" onclick="goHome()">教科一覧へ戻る</button></div><h2>${name}・基礎チェックテスト</h2><p class="muted">${t.desc} ／ 全${t.questions.length}問・各1点</p><form id="quiz-form">${t.questions.map((q,i)=>`<div class="question"><h3>第${i+1}問　${q[0]}</h3>${q[1].map((c,j)=>`<label class="choice"><input type="radio" name="q${i}" value="${j}"><span>${['①','②','③','④'][j]} ${c}</span></label>`).join('')}</div>`).join('')}<div class="row"><button class="btn" type="button" onclick="gradeTest()">採点する</button><button class="btn secondary" type="button" onclick="goHome()">中断して戻る</button></div></form>`;window.scrollTo({top:0,behavior:'smooth'})};
-window.goHome=()=>{showHome();window.scrollTo({top:0,behavior:'smooth'})};
-window.gradeTest=async()=>{const t=tests[currentSubject];let answers=[],score=0;for(let i=0;i<t.questions.length;i++){const picked=document.querySelector(`input[name="q${i}"]:checked`);const val=picked?Number(picked.value):null;answers.push(val);if(val===t.questions[i][2])score++}
-$('test-view').classList.add('hidden');$('result-view').classList.remove('hidden');$('result-view').innerHTML=`<div class="row between"><span class="tag">${currentSubject}</span><button class="btn secondary" onclick="goHome()">教科一覧へ戻る</button></div><p class="muted">RESULT</p><h2>テスト結果</h2><div class="result-score">${score} / ${t.questions.length} 点</div><p>${Math.round(score/t.questions.length*100)}% 正解</p><div id="save-status" class="status">成績を保存しています...</div><h3>解答・解説</h3>${t.questions.map((q,i)=>`<div class="question"><p><b>第${i+1}問</b>　${q[0]}</p><p class="${answers[i]===q[2]?'correct':'incorrect'}">${answers[i]===q[2]?'正解！':'不正解'}　あなたの回答：${answers[i]===null?'未回答':q[1][answers[i]]}</p><p>正解：${q[1][q[2]]}</p><p class="muted">${q[3]}</p></div>`).join('')}`;
-try{const {error}=await supabase.from('attempts').insert({user_id:currentUser.id,subject:currentSubject,score,total:t.questions.length,answers});if(error)throw error;$('save-status').textContent='成績を保存したよ！マイページの受験履歴から確認できるよ。'}catch(e){$('save-status').textContent='テストは採点できたけど、成績のクラウド保存に失敗したよ。Supabaseの追加SQLを実行してね。詳細：'+e.message;$('save-status').classList.add('error')}
-await loadHistory();window.scrollTo({top:0,behavior:'smooth'})};
-window.loadHistory=async()=>{if(!currentUser)return;const box=$('history');box.innerHTML='<p class="muted">読み込み中...</p>';const {data,error}=await supabase.from('attempts').select('subject,score,total,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(10);if(error){box.innerHTML='<p class="muted">受験履歴は、追加SQLを実行すると利用できるようになるよ。</p>';return}if(!data.length){box.innerHTML='<p class="muted">まだ受験履歴はありません。教科を選んで最初のテストに挑戦しよう！</p>';return}box.innerHTML=data.map(x=>`<div class="row between" style="padding:12px 0;border-bottom:1px solid var(--line)"><div><b>${x.subject}</b><div class="muted">${new Date(x.created_at).toLocaleString('ja-JP')}</div></div><b>${x.score} / ${x.total} 点</b></div>`).join('')};
-const {data:{session}}=await supabase.auth.getSession();if(session)await showDashboard(session.user);supabase.auth.onAuthStateChange((_event,s)=>{if(s)showDashboard(s.user)});
-</script></body></html>
+// 中1形式を基準に、他教科・追加テストを収録
+const extra={
+'2':{
+'数学':[Q('一次方程式 3x−5=10 の解は？',['3','5','−5','15'],1),Q('−4+7×2 の値は？',['6','10','−6','−22'],1),Q('比例 y=3x で x=−2 のとき y は？',['6','−6','−1','1'],1),Q('底辺8cm、高さ5cmの三角形の面積は？',['13cm²','20cm²','40cm²','26cm²'],1),Q('連立方程式 x+y=7、x−y=1 の x は？',['3','4','5','6'],1)],
+'国語':[Q('「迅速」の意味として最も近いものは？',['非常に速いこと','非常に静かなこと','丁寧なこと','珍しいこと'],0),Q('「雨が降ったので、試合は中止になった。」の「ので」の働きは？',['逆接','理由','並列','添加'],1),Q('「美しい花が咲く。」の「美しい」の品詞は？',['動詞','形容詞','形容動詞','副詞'],1),Q('「彼はまるで風のように走った」に使われる表現技法は？',['擬人法','直喩','倒置法','反復法'],1),Q('説明文を読むとき、筆者の主張を探す手がかりとして適切なのは？',['接続語や結論部分','登場人物の会話だけ','文字数','段落の長さだけ'],0)],
+'理科':[Q('植物が光を受けてデンプンなどをつくるはたらきは？',['呼吸','蒸散','光合成','消化'],2),Q('水に溶けた食塩を取り出す方法として適切なのは？',['ろ過だけ','水を蒸発させる','磁石を使う','冷やすだけ'],1),Q('電流の単位は？',['ボルト','アンペア','オーム','ワット'],1),Q('地震のゆれの大きさを各地点で表す尺度は？',['震度','マグニチュード','気圧','湿度'],0),Q('酸素を発生させる実験でよく使われる物質は？',['二酸化マンガンと過酸化水素水','食塩水','砂糖水','石灰水'],0)],
+'社会':[Q('日本の国会を構成する二つの議院は？',['上院と下院','衆議院と参議院','内閣と裁判所','都道府県議会と市議会'],1),Q('日本の標準時子午線が通る兵庫県の市は？',['神戸市','姫路市','明石市','西宮市'],2),Q('鎌倉幕府を開いた人物は？',['源頼朝','足利尊氏','徳川家康','平清盛'],0),Q('日本国憲法の三大原則に含まれないものは？',['国民主権','基本的人権の尊重','平和主義','身分制度の維持'],3),Q('雨温図で気温と降水量を読み取る主な目的は？',['人口を求める','気候の特徴を捉える','地形を測る','産業人口を数える'],1)]},
+'3':{
+'数学':[Q('2x+3=11 の解は？',['2','3','4','7'],2),Q('y=−2x+5 の傾きは？',['5','2','−2','−5'],2),Q('x²−9 を因数分解すると？',['(x−9)(x+1)','(x−3)(x+3)','(x−3)²','(x+9)(x−1)'],1),Q('半径3cmの円の面積は？',['3πcm²','6πcm²','9πcm²','12πcm²'],2),Q('直角三角形の斜辺以外の辺が6cm、8cmのとき斜辺は？',['9cm','10cm','12cm','14cm'],1)],
+'国語':[Q('「対比」の説明として適切なのは？',['似た内容を繰り返す','異なる二つを比べて特徴を際立たせる','順番を逆にする','人でないものを人のように表す'],1),Q('「彼の説明は明快だ。」の「明快」の意味は？',['分かりやすくはっきりしている','複雑で難しい','感情的である','短くて不十分'],0),Q('「しかし」が示す関係は？',['順接','逆接','例示','補足'],1),Q('小説の心情を読み取る際、特に手がかりになるものは？',['行動・会話・情景描写','作者の住所','ページ数','漢字の画数'],0),Q('「走ることが好きだ。」の「こと」は何を表す？',['形式名詞','助動詞','接続助詞','感動詞'],0)],
+'理科':[Q('遺伝情報を担う物質は？',['脂肪','DNA','デンプン','水'],1),Q('化学変化の前後で全体の質量が変わらない法則は？',['慣性の法則','質量保存の法則','作用・反作用の法則','フックの法則'],1),Q('仕事の大きさを表す単位は？',['N','J','Pa','A'],1),Q('太陽系で最も大きい惑星は？',['地球','火星','木星','金星'],2),Q('中和で酸とアルカリからできるものは？',['塩と水','酸素と水素','金属と水','二酸化炭素だけ'],0)],
+'社会':[Q('日本国憲法で、国会は何と定められている？',['行政権の最高機関','国権の最高機関','司法権の最高機関','地方自治の機関'],1),Q('需要が供給を上回ると、一般に価格はどうなりやすい？',['下がる','上がる','必ず一定','ゼロになる'],1),Q('明治政府が行った、藩を廃止して府県を置く改革は？',['廃藩置県','地租改正','文明開化','大政奉還'],0),Q('国際連合の主な目的は？',['世界の平和と安全の維持','世界共通通貨の発行','各国の法律の統一','全国家の合併'],0),Q('三権分立で、法律や予算を議決するのは？',['行政','立法','司法','地方自治'],1)]},
+'all':{
+'数学':[Q('3/4+1/2 の値は？',['1','5/4','3/8','2'],1),Q('5x−7=18 の解は？',['3','4','5','6'],2),Q('y=2x+1 で x=3 のとき y は？',['5','6','7','8'],2),Q('半径4cmの円の円周は？',['4πcm','8πcm','16πcm','32πcm'],1),Q('x²−5x+6 の因数分解は？',['(x−1)(x−6)','(x−2)(x−3)','(x+2)(x+3)','(x−5)(x+1)'],1),Q('三平方の定理で、直角をはさむ辺が5と12のとき斜辺は？',['13','15','17','平方根169'],0)],
+'国語':[Q('「慎重」の対義語として適切なのは？',['軽率','丁寧','確実','冷静'],0),Q('「つまり」が示す接続関係は？',['逆接','要約・言い換え','原因','並列'],1),Q('比喩表現の目的として適切なのは？',['内容を具体的・印象的に伝える','事実を必ず否定する','文章を短くするだけ','主語を省く'],0),Q('論説文で筆者の主張を支えるものは？',['根拠や具体例','登場人物の服装','会話の回数','段落番号'],0),Q('古文で「いと」の意味は？',['少し','とても','決して','すぐに'],1),Q('小説の場面の変化を捉える手がかりは？',['時間・場所を示す表現','漢字の部首','句読点の数','題名の長さ'],0)],
+'理科':[Q('光合成で植物が取り入れる気体は？',['酸素','二酸化炭素','窒素','水素'],1),Q('電圧・電流・抵抗の関係を表す法則は？',['オームの法則','質量保存の法則','フレミングの法則','慣性の法則'],0),Q('地球が太陽の周りを回る運動は？',['自転','公転','日周運動','振動'],1),Q('遺伝子の本体である物質は？',['DNA','RNAだけ','タンパク質だけ','ブドウ糖'],0),Q('酸性の水溶液に青色リトマス紙を入れると？',['赤色になる','青色のまま','白色になる','緑色になる'],0),Q('物体にはたらく力がつり合う条件として正しいのは？',['力の向きが同じ','合力が0','質量が0','速さが必ず0'],1)],
+'社会':[Q('日本の政治で、国会が担う権力は？',['立法','行政','司法','外交'],0),Q('日本の最も北に位置する主要四島の島は？',['本州','四国','九州','北海道'],3),Q('鎌倉幕府の成立に関係する人物は？',['源頼朝','織田信長','徳川吉宗','伊藤博文'],0),Q('需要と供給によって決まりやすいものは？',['市場価格','国境','人口','国会議員数'],0),Q('日本国憲法の三大原則に含まれるものは？',['国民主権','君主主権','身分制','植民地主義'],0),Q('世界の国々が協力して平和を目指す組織は？',['国際連合','EUのみ','NATOのみ','WHOのみ'],0)]},
+'private':{
+'数学':[Q('実数xについて x²−6x+5=0 の2解の積は？',['−6','5','6','−5'],1),Q('関数 y=ax² が点(2,8)を通る。aは？',['1','2','4','8'],1),Q('袋に赤玉3個、白玉2個。続けて戻さず2個取り出すとき、2個とも赤の確率は？',['1/5','3/10','2/5','1/2'],1),Q('相似比が2:3の二つの図形の面積比は？',['2:3','4:9','8:27','1:3'],1),Q('√50−√8 を簡単にすると？',['2√2','3√2','5√2','7√2'],1),Q('二次方程式 x²−4x−1=0 の解は？',['2±√5','−2±√5','4±√3','2±√3'],0)],
+'国語':[Q('「敷衍」の意味として最も近いものは？',['内容を押し広げて詳しく説明する','要点を削る','反対意見を述べる','事実を隠す'],0),Q('評論文で「逆説」が用いられる主な効果は？',['常識を揺さぶり、論点を際立たせる','時系列を示す','登場人物を増やす','音の響きを整える'],0),Q('「彼の言葉は、氷のように冷たかった」の表現技法は？',['隠喩','直喩','擬人法','倒置法'],1),Q('文章の論理展開を読む際、「一方で」が示す関係は？',['対比・転換','結論','原因','具体例のみ'],0),Q('古文の「をかし」の意味として代表的なものは？',['趣がある・興味深い','恐ろしい','悲しい','眠い'],0),Q('小説の語り手が一人称である場合、読者が得る情報の特徴は？',['語り手の認識を通した情報が中心','全人物の内面が必ず分かる','客観情報だけになる','時間順が必ず逆になる'],0)],
+'英語':[Q('Choose the grammatically correct sentence.',['If I were you, I would accept the offer.','If I am you, I will accepted the offer.','If I was you, I accept the offer.','If I be you, I would accepted it.'],0),Q('The book (　　　) I borrowed yesterday was fascinating.',['who','whose','which','where'],2),Q('「彼女は私に窓を開けるよう頼んだ」に最も近い英文は？',['She said me open the window.','She asked me to open the window.','She told that I opened the window.','She asked to me opening it.'],1),Q('Choose the best word: The plan seemed simple; (　　　), it proved difficult to carry out.',['therefore','however','for example','similarly'],1),Q('The phrase “not necessarily” means:',['always','never','not in every case','without a reason'],2),Q('Choose the correct sentence.',['Having finished her homework, she went out.','Finished her homework, she going out.','Having finish her homework, she went out.','She having finished, go out.'],0)]}
+};
+
+// 追加問題バンク：各テストを30問以上に拡充
+const bank = {
+'数学': {
+'2': [
+['2(x+3)=14 を解くと？',['2','3','4','5'],1],
+['5a−2a+7 を簡単にすると？',['3a+7','7a+7','3a−7','3a+5'],0],
+['x:12=2:3 の x は？',['6','8','9','18'],1],
+['y は x に反比例し、x=2 のとき y=6。x=3 のとき y は？',['2','3','4','9'],2],
+['内角の和が540°の多角形は？',['五角形','六角形','七角形','八角形'],0],
+['5, 7, 8, 10 の中央値は？',['7','7.5','8','8.5'],1],
+['袋に赤2個、青3個。赤を引く確率は？',['1/5','2/5','3/5','2/3'],1],
+['x=−3 のとき x²+2x は？',['−3','−1','3','15'],2],
+['3(x−2)=2x+5 を解くと？',['7','9','11','13'],2],
+['底辺10cm、高さ6cmの平行四辺形の面積は？',['16','30','60','120'],2],
+['正八角形の1つの外角は？',['30°','40°','45°','60°'],2],
+['5²−3² の値は？',['8','16','22','34'],1],
+['y=−4x のとき x=−3 なら y は？',['−12','−7','7','12'],3],
+['連続する3つの整数の和が36。中央の整数は？',['10','11','12','13'],2],
+['1.2×0.5 の値は？',['0.06','0.6','6','60'],1],
+['半径5cmの円の面積は？',['5π','10π','25π','50π'],2],
+['−8÷2+6 の値は？',['−10','−2','2','10'],2],
+['2a+3b−a+b を簡単にすると？',['a+4b','3a+4b','a+2b','2a+4b'],0],
+['1次関数 y=2x−3 の切片は？',['−3','−2','2','3'],0],
+['x²=49 の解として正しい組は？',['7のみ','−7のみ','±7','±49'],2],
+['3/5 を小数で表すと？',['0.3','0.5','0.6','0.8'],2],
+['1辺4cmの立方体の体積は？',['16','32','48','64'],3],
+['180°−(35°+65°) は？',['70°','80°','90°','100°'],1],
+['2x+4<10 を満たす x は？',['x<2','x>2','x<3','x>3'],2],
+['ある数の3倍から4を引くと17。その数は？',['5','6','7','8'],2]
+],
+'3': [
+['(x+4)(x−4) を展開すると？',['x²+16','x²−16','x²−8x+16','x²+8x+16'],1],
+['√72 を簡単にすると？',['2√6','3√8','6√2','12√2'],2],
+['二次方程式 x²−7x+12=0 の解は？',['3,4','−3,−4','2,6','−2,−6'],0],
+['y=3x² で x=−2 のとき y は？',['−12','−6','6','12'],3],
+['直角三角形の辺が9cm、12cmのとき斜辺は？',['13','14','15','16'],2],
+['相似比3:5の面積比は？',['3:5','6:10','9:25','27:125'],2],
+['円周角が35°のとき同じ弧に対する中心角は？',['35°','70°','105°','140°'],1],
+['二次方程式 x²=5x の解は？',['0,5','−5,0','1,5','0,25'],0],
+['√18+√8 は？',['3√2','4√2','5√2','6√2'],2],
+['関数 y=ax² が (−3,18) を通る。aは？',['−2','−1','1','2'],3],
+['半径6cm、中心角60°のおうぎ形の弧の長さは？',['π','2π','3π','6π'],1],
+['2次方程式 x²+2x−8=0 の解は？',['−4,2','−2,4','−4,−2','2,4'],0],
+['直線 y=−3x+7 と y=x−1 の交点の x 座標は？',['1','2','3','4'],1],
+['円柱の底面積が9π、高さ4cm。体積は？',['13π','18π','36π','72π'],2],
+['√3×√12 は？',['3','4','6','12'],2],
+['2点(1,2),(3,8)を通る直線の傾きは？',['2','3','4','6'],1],
+['袋に白3個、黒2個。戻さず2個とも白の確率は？',['1/5','3/10','2/5','1/2'],1],
+['x²−10x+25 を因数分解すると？',['(x−5)²','(x+5)²','(x−10)(x+2)','(x−25)(x+1)'],0],
+['三角形の2辺が5cm、7cm。残りの辺の長さとして可能なのは？',['1cm','2cm','11cm','13cm'],2],
+['y=x²−4x+1 の軸は？',['x=−4','x=−2','x=2','x=4'],2],
+['正四面体の面の数は？',['3','4','6','8'],1],
+['半径3cmの球の体積は？',['9π','18π','27π','36π'],3],
+['x²−2x−15=0 の解は？',['−5,3','−3,5','−5,−3','3,5'],0],
+['直角三角形で、斜辺10cm、1辺6cm。もう1辺は？',['4','6','8','9'],2],
+['2つのサイコロの目の和が7になる確率は？',['1/12','1/9','1/6','1/4'],2]
+],
+'all': [
+['−3² の値は？',['9','−9','6','−6'],1],
+['2(x+5)=18 を解くと？',['2','3','4','5'],2],
+['比例 y=−3x で x=4 のとき y は？',['−12','−7','7','12'],0],
+['x²−16 を因数分解すると？',['(x−4)²','(x+4)²','(x−4)(x+4)','(x−8)(x+2)'],2],
+['√27 を簡単にすると？',['3√3','9√3','3√9','√9'],0],
+['一次関数 y=2x+5 の傾きは？',['2','5','−2','−5'],0],
+['半径7cmの円の円周は？',['7π','14π','49π','98π'],1],
+['連立方程式 x+y=9、x−y=3 の y は？',['2','3','6','12'],1],
+['三平方の定理で辺6,8の直角三角形の斜辺は？',['9','10','12','14'],1],
+['二次方程式 x²−9=0 の解は？',['3のみ','−3のみ','±3','±9'],2],
+['2, 4, 4, 6, 9 の最頻値は？',['2','4','5','9'],1],
+['5/8 を百分率で表すと？',['5%','25%','62.5%','80%'],2],
+['底辺12cm、高さ7cmの三角形の面積は？',['19','42','84','96'],1],
+['y=−x+6 で y=2 のとき x は？',['2','3','4','8'],2],
+['3a−2(a−4) を簡単にすると？',['a−8','a+8','5a−8','5a+8'],1],
+['正六角形の内角の和は？',['360°','540°','720°','900°'],2],
+['2⁴×2² は？',['2⁶','2⁸','4⁶','4⁸'],0],
+['√5×√20 は？',['5','10','20','25'],1],
+['相似比2:3の体積比は？',['2:3','4:9','6:9','8:27'],3],
+['二次関数 y=x² の x=−4 における y は？',['−16','−8','8','16'],3],
+['1から6までの目が出るサイコロで偶数が出る確率は？',['1/6','1/3','1/2','2/3'],2],
+['x²+3x+2 の因数分解は？',['(x+1)(x+2)','(x−1)(x−2)','(x+2)(x−2)','(x+3)(x−1)'],0],
+['直線 y=4x−1 の y切片は？',['−4','−1','1','4'],1],
+['円の面積が16πcm²のとき半径は？',['2cm','4cm','8cm','16cm'],1],
+['連続する偶数3つの和が42。最も大きい数は？',['12','14','16','18'],2]
+],
+'private': [
+['x²−5x+6=0 の2解を α,β とすると α²+β² は？',['13','25','−13','−1'],0],
+['√12+√27−√3 は？',['2√3','3√3','4√3','5√3'],2],
+['二次関数 y=x²−6x+5 の頂点の y 座標は？',['−9','−5','−4','5'],0],
+['a+b=7、ab=10 のとき a²+b² は？',['19','29','39','49'],1],
+['円に内接する四角形の対角の和は？',['90°','180°','270°','360°'],1],
+['2つの整数の最大公約数が6、最小公倍数が72。一方が18なら他方は？',['12','18','24','36'],2],
+['x²−2(k+1)x+k²=0 が重解をもつとき k は？',['−1','0','1','2'],2],
+['相似な立体の表面積比が9:16。体積比は？',['3:4','9:16','27:64','81:256'],2],
+['袋に赤4個、青3個。戻さず2個とも赤の確率は？',['1/7','2/7','3/7','4/7'],1],
+['|x−2|<3 を満たす範囲は？',['−1<x<5','x<−1','x>5','−3<x<3'],0],
+['放物線 y=−2(x−1)²+5 の最大値は？',['−2','1','5','7'],2],
+['3辺が5,5,6の二等辺三角形の面積は？',['10','12','15','18'],1],
+['直線 y=2x+1 と y=−x+7 の交点は？',['(1,3)','(2,5)','(3,7)','(4,9)'],1],
+['x+y=5、xy=4 のとき x²+y² は？',['13','17','21','25'],0],
+['正六角形の対角線の本数は？',['6','9','12','15'],1],
+['円すいの母線5cm、半径3cm。側面積は？',['8π','12π','15π','25π'],2],
+['二次方程式 x²+px+9=0 が重解をもつとき p の値は？',['±3','±6','±9','±18'],1],
+['2進法の1011を10進法に直すと？',['9','10','11','12'],2],
+['三角形の辺の比が3:4:5のとき、最大角は？',['鋭角','直角','鈍角','判断できない'],1],
+['関数 y=ax² が点(−2,−12)を通る。aは？',['−6','−3','3','6'],1],
+['連続する3整数の平方の和が50。整数は？',['3,4,5','4,5,6','2,3,4','5,6,7'],0],
+['円周角が42°のとき、同じ弧に対する中心角は？',['21°','42°','84°','168°'],2],
+['x²−4x+1=0 の解の差の絶対値は？',['2√2','2√3','2√5','4√2'],2],
+['ある仕事をAは6日、Bは3日で終える。2人で行うと何日？',['1日','2日','3日','4日'],1],
+['3辺の長さが7,8,9の三角形の面積は？',['12√5','24√5','30√5','36√5'],0],
+['1から10までの整数から異なる2数を選ぶ組合せは？',['20','35','45','90'],2]
+]
+},
+'国語': {
+'2': [
+['「貢献」の意味として適切なのは？',['役に立つこと','反対すること','隠すこと','急ぐこと'],0],
+['「しかし」と同じ働きの接続語は？',['だから','ところが','つまり','たとえば'],1],
+['「静かな夜」の「静かな」の品詞は？',['形容詞','形容動詞','動詞','副詞'],1],
+['「山のような荷物」の表現技法は？',['直喩','隠喩','擬人法','反復法'],0],
+['「胸をなで下ろす」の意味は？',['安心する','怒る','驚く','悲しむ'],0],
+['「原因」の対になる語として適切なのは？',['結果','理由','根拠','目的'],0],
+['「彼は本を読む。」の述語は？',['彼は','本を','読む','本'],2],
+['「春風がほほをなでる」の表現技法は？',['擬人法','倒置法','反語','体言止め'],0],
+['「具体」の対義語は？',['抽象','詳細','明確','現実'],0],
+['「いずれにせよ」の意味は？',['どちらの場合でも','すぐに','以前は','なぜなら'],0],
+['「筆者」の意味は？',['文章を書いた人','本を売る人','読者','編集者'],0],
+['「たとえば」が示す関係は？',['例示','逆接','結論','原因'],0],
+['「彼女は歌が上手だ。」の主語は？',['彼女は','歌が','上手だ','歌'],0],
+['「努力が実を結ぶ」の意味は？',['成果が出る','失敗する','努力をやめる','実際に果物がなる'],0],
+['「必要」の対義語は？',['不要','重要','十分','必然'],0],
+['段落の最初に置かれ、話題を示す文を何という？',['中心文','引用文','感嘆文','疑問文'],0],
+['「一方」の働きは？',['対比','理由','例示','追加'],0],
+['「温厚」の意味は？',['穏やかで優しい','短気である','冷淡である','活発すぎる'],0],
+['「目を疑う」の意味は？',['信じられないほど驚く','眠くなる','注意して見る','目が痛む'],0],
+['「つまり」の働きは？',['言い換え・要約','逆接','原因','並列'],0],
+['「彼は走った。」の文の種類は？',['平叙文','疑問文','命令文','感動文'],0],
+['「可能」の対義語は？',['不可能','便利','必要','自由'],0],
+['「耳を傾ける」の意味は？',['注意して聞く','無視する','大声を出す','相談する'],0],
+['「最も大切な点」を表す語は？',['要点','余談','前置き','背景'],0],
+['説明文で具体例を示す目的は？',['主張を分かりやすくする','話題を隠す','結論をなくす','文章を長くするだけ'],0]
+],
+'3': [
+['「懸念」の意味は？',['心配','期待','感謝','納得'],0],
+['「普遍」の対義語として適切なのは？',['特殊','一般','共通','不変'],0],
+['「彼は努力家だ。」の「努力家」の品詞は？',['名詞','動詞','形容詞','副詞'],0],
+['「にもかかわらず」が示す関係は？',['逆接','順接','並列','例示'],0],
+['「示唆」の意味は？',['それとなく示すこと','詳しく説明すること','強く否定すること','記録すること'],0],
+['「一概に言えない」の意味は？',['すべて同じとは判断できない','必ず正しい','簡単に分かる','一つに決まる'],0],
+['「抽象」の対義語は？',['具体','普遍','理論','概念'],0],
+['「反映」の意味は？',['影響や結果が表れること','完全に消えること','反対すること','繰り返すこと'],0],
+['「むしろ」が表す意味は？',['どちらかといえば','そのため','たとえば','それなのに'],0],
+['「本末転倒」の意味は？',['重要なこととそうでないことが逆になる','順序よく進む','原因が明らかになる','考えを改める'],0],
+['「簡潔」の意味は？',['短く要領よくまとまっている','複雑で長い','曖昧である','感情的である'],0],
+['「しかしながら」の働きは？',['逆接','順接','添加','例示'],0],
+['「比喩」の目的として適切なのは？',['物事を別のものになぞらえて伝える','事実を隠す','文を必ず短くする','主語を省く'],0],
+['「論拠」とは何か？',['意見を支える根拠','結論の反対','文章の題名','登場人物の性格'],0],
+['「推敲」の意味は？',['文章を練り直すこと','文章を暗記すること','声に出して読むこと','要約すること'],0],
+['「矛盾」の意味は？',['つじつまが合わないこと','よく一致すること','説明が詳しいこと','意見が同じこと'],0],
+['「主観」の対義語は？',['客観','感情','直感','想像'],0],
+['「端的」の意味は？',['要点を明確に表す','遠回しに述べる','感情を隠す','細部を省かない'],0],
+['「逆説」とは？',['一見矛盾するようで真理を含む表現','同じ語を繰り返す表現','音をまねる表現','順番を逆にする表現'],0],
+['古文の「あはれなり」の意味として近いものは？',['しみじみと趣深い','恐ろしい','腹立たしい','おかしい'],0],
+['「おぼつかなし」の意味として近いものは？',['はっきりしない・不安だ','うれしい','すばらしい','すばやい'],0],
+['「いと」の意味は？',['とても','少し','決して','いつも'],0],
+['小説で情景描写が心情を表すことを何という？',['情景描写による暗示','倒置','列挙','脚注'],0],
+['論説文の結論を探す手がかりとして適切なのは？',['したがって・以上のことから等','登場人物の名前','会話文の長さ','漢字の数'],0],
+['「因果関係」とは？',['原因と結果のつながり','似たもの同士の比較','反対意見の列挙','時間の順序だけ'],0]
+],
+'all': [
+['「迅速」の類義語は？',['速やか','慎重','曖昧','平凡'],0],
+['「拡大」の対義語は？',['縮小','増加','発展','成長'],0],
+['「なぜなら」が示す関係は？',['理由','逆接','結論','例示'],0],
+['「彼はまるで鳥のように軽やかだ」の技法は？',['直喩','隠喩','擬人法','反復法'],0],
+['「山が笑う」の表現技法は？',['擬人法','直喩','倒置法','体言止め'],0],
+['「適切」の意味は？',['ふさわしい','不十分','不可能','不規則'],0],
+['「結論」の類義語として近いものは？',['まとめ','発端','例外','背景'],0],
+['「しかし」の類義語として使えるものは？',['けれども','そのため','つまり','また'],0],
+['「原因」に対する語は？',['結果','過程','方法','目的'],0],
+['「具体例」の役割は？',['説明を分かりやすくする','主張を隠す','話題を変える','結論を否定する'],0],
+['「冷静」の対義語として近いものは？',['興奮','沈着','平静','慎重'],0],
+['「矛盾」の反対の状態は？',['整合','混乱','対立','誤解'],0],
+['古文の「をかし」の意味は？',['趣がある','恐ろしい','悲しい','眠い'],0],
+['古文の「ありがたし」の古い意味は？',['めったにない','感謝したい','簡単だ','当然だ'],0],
+['「いみじ」の意味として適切なのは？',['たいそう・すばらしい等','少しだけ','決して','静かに'],0],
+['「枕草子」の作者は？',['清少納言','紫式部','紀貫之','鴨長明'],0],
+['「走れメロス」の作者は？',['太宰治','芥川龍之介','夏目漱石','宮沢賢治'],0],
+['「吾輩は猫である」の作者は？',['夏目漱石','森鷗外','太宰治','志賀直哉'],0],
+['「平家物語」の冒頭にある「祇園精舎の鐘の声」が示す考えは？',['盛者必衰','因果応報だけ','自然賛美','勤労の大切さ'],0],
+['「徒然草」の作者は？',['兼好法師','清少納言','吉田松陰','松尾芭蕉'],0],
+['「奥の細道」の作者は？',['松尾芭蕉','小林一茶','与謝蕪村','紀貫之'],0],
+['「春はあけぼの」の作品は？',['枕草子','源氏物語','方丈記','徒然草'],0],
+['「故郷」の作者は？',['魯迅','太宰治','芥川龍之介','夏目漱石'],0],
+['「羅生門」の作者は？',['芥川龍之介','太宰治','森鷗外','川端康成'],0],
+['文章の要旨をまとめるとき大切なのは？',['中心的な主張と根拠を捉える','例だけを並べる','細部をすべて写す','感想だけを書く'],0]
+],
+'private': [
+['「逡巡」の意味は？',['ためらうこと','急いで進むこと','強く主張すること','喜びを表すこと'],0],
+['「看破」の意味は？',['本質を見抜くこと','見ないふりをすること','詳しく書き写すこと','意見を変えること'],0],
+['「忖度」の意味は？',['他人の気持ちを推し量ること','事実を証明すること','相手を批判すること','物事を分類すること'],0],
+['「齟齬」の意味は？',['食い違い','一致','進歩','協力'],0],
+['「敷衍」の意味は？',['内容を押し広げて詳しく述べる','短く要約する','反対を表明する','事実を隠す'],0],
+['「恣意的」の意味は？',['自分勝手な判断による','客観的な根拠による','偶然に起きる','慎重に検討した'],0],
+['「蓋然性」の意味は？',['確からしさ','必然性','不可能性','独創性'],0],
+['「逆説的」の意味として適切なのは？',['一見矛盾するように見える','誰にでも明白な','順序を示す','事実を列挙する'],0],
+['「パラドックス」に最も近い語は？',['逆説','比喩','反復','倒置'],0],
+['「論旨」とは何か？',['議論の中心となる筋道','文章の文字数','登場人物の感情','引用部分だけ'],0],
+['「演繹法」の説明として適切なのは？',['一般的な原理から個別の結論を導く','個別例から一般則を導く','反対意見を並べる','感情から判断する'],0],
+['「帰納法」の説明として適切なのは？',['複数の事例から共通する一般則を導く','一般則を個別に当てはめる','結論を先に否定する','比喩で説明する'],0],
+['「捨象」の意味は？',['本質的でない要素を捨てて考える','すべてを詳述する','他者に判断を任せる','結論を先送りする'],0],
+['「相対化」の意味は？',['他との関係の中で位置づけ直す','絶対的なものとする','細部を削除する','反対の意味にする'],0],
+['「恣意」の読み方は？',['しい','じい','きい','しぎ'],0],
+['「憂慮」の読み方は？',['ゆうりょ','ゆうろ','うりょ','ゆりょう'],0],
+['「踏襲」の読み方は？',['とうしゅう','ふしゅう','とうじゅう','ふじゅう'],0],
+['「脆弱」の読み方は？',['ぜいじゃく','きじゃく','せいよわ','ぜいよわ'],0],
+['「逡巡」の読み方は？',['しゅんじゅん','そんじゅん','しゅんせん','じゅんしゅん'],0],
+['「反芻」の読み方は？',['はんすう','はんそう','ばんすう','はんしゅう'],0],
+['評論文で反対意見を取り上げる主な効果は？',['論点を明確にし、自説の妥当性を示す','文章を長くするだけ','主張を必ず撤回する','読者を混乱させるだけ'],0],
+['比喩を解釈するとき重要なのは？',['何と何を結びつけ、どんな特徴を強調するか','文字数だけ','作者の年齢だけ','句読点の数'],0],
+['小説の自由間接話法の特徴は？',['地の文に人物の思考や口調が溶け込む','会話文だけで進む','語り手が必ず一人称','時間が逆行する'],0],
+['古文の「ゆかし」の意味は？',['見たい・知りたい','悲しい','恐ろしい','腹立たしい'],0],
+['古文の「つれづれなり」の意味は？',['することがなく退屈だ','忙しい','うれしい','美しい'],0]
+]
+},
+'理科': {
+'2': [
+['光合成が行われる細胞内のつくりは？',['葉緑体','核','液胞','細胞壁'],0],
+['蒸散が主に行われる場所は？',['気孔','根毛','花粉','胚珠'],0],
+['水溶液で電流を流すはたらきをする粒子は？',['イオン','分子だけ','原子核','電子殻'],0],
+['鉄と硫黄を混ぜて加熱してできる物質は？',['硫化鉄','酸化鉄','塩化鉄','水酸化鉄'],0],
+['化学変化で物質全体の質量が保たれる法則は？',['質量保存の法則','慣性の法則','作用反作用','フックの法則'],0],
+['電流の流れる向きと電子の移動方向は？',['反対','同じ','直角','一定しない'],0],
+['電圧の単位は？',['V','A','Ω','W'],0],
+['抵抗の単位は？',['Ω','V','A','J'],0],
+['気圧が低くなると一般に水の沸点は？',['低くなる','高くなる','変わらない','0℃になる'],0],
+['飽和水溶液を冷やすと結晶が出ることがある理由は？',['溶解度が小さくなるから','水が増えるから','溶質が消えるから','密度がゼロになるから'],0],
+['動物細胞にあって植物細胞にないものとして適切なのは？',['細胞壁がない','核がない','細胞膜がない','細胞質がない'],0],
+['消化酵素が主に働く目的は？',['養分を吸収しやすい形に分解する','酸素をつくる','血液を固める','体温を下げる'],0],
+['血液中で酸素を運ぶ成分は？',['赤血球','白血球','血小板','血しょうだけ'],0],
+['地震の規模そのものを表す値は？',['マグニチュード','震度','気圧','震源距離'],0],
+['火山岩に見られる、斑晶と石基からなる組織は？',['斑状組織','等粒状組織','層状組織','結晶格子'],0],
+['前線のうち、寒気が暖気の下にもぐりこむものは？',['寒冷前線','温暖前線','停滞前線','閉塞前線'],0],
+['磁界の向きを調べる道具は？',['方位磁針','温度計','電流計','ばねばかり'],0],
+['電力を求める式は？',['電圧×電流','電圧÷電流','電流÷抵抗','抵抗×時間'],0],
+['凸レンズで物体を焦点の外側に置くとできる像は？',['実像','虚像のみ','像はできない','必ず正立'],0],
+['植物が呼吸で取り入れる気体は？',['酸素','二酸化炭素','窒素','水素'],0],
+['水蒸気が水滴になる変化は？',['凝結','蒸発','融解','昇華'],0],
+['溶液の濃さを表す割合の一つは？',['質量パーセント濃度','震度','電力','湿度だけ'],0],
+['月が光って見える主な理由は？',['太陽の光を反射するから','自ら燃えているから','地球の光だけを出すから','星の光を集めるから'],0],
+['地層が堆積した順序を考える基本原則は？',['下の地層ほど古い','上の地層ほど古い','すべて同じ年代','厚いほど新しい'],0],
+['酸性の水溶液に青色リトマス紙を入れると？',['赤色になる','青色のまま','黄色になる','透明になる'],0]
+],
+'3': [
+['遺伝情報を担う物質は？',['DNA','デンプン','脂肪','水'],0],
+['親の形質が子に伝わることを何という？',['遺伝','進化','蒸散','消化'],0],
+['生物のからだをつくる基本単位は？',['細胞','器官','個体群','組織だけ'],0],
+['酸とアルカリが互いの性質を打ち消す反応は？',['中和','酸化','還元','分解'],0],
+['中和で一般にできるものは？',['塩と水','酸素と水素','金属と酸素','炭素だけ'],0],
+['化学電池で化学エネルギーから変換されるものは？',['電気エネルギー','光エネルギーだけ','音エネルギー','位置エネルギー'],0],
+['仕事の単位は？',['J','N','Pa','A'],0],
+['仕事率の単位は？',['W','J','N','V'],0],
+['物体にはたらく力の合計を何という？',['合力','分力','摩擦力だけ','浮力だけ'],0],
+['作用・反作用の力の特徴は？',['大きさが等しく向きが反対','同じ物体にはたらく','必ずつり合う','片方だけ存在する'],0],
+['太陽系で最も大きい惑星は？',['木星','土星','地球','海王星'],0],
+['太陽の表面に見られる黒い部分は？',['黒点','クレーター','雲','氷冠'],0],
+['地球の自転によって起こる現象は？',['昼夜の変化','季節の変化','月の満ち欠け','年周運動'],0],
+['季節の変化の主な原因は？',['地軸の傾きと公転','地球の自転だけ','月の公転','太陽の自転だけ'],0],
+['生態系で生物が食べる・食べられる関係を何という？',['食物連鎖','遷移','分解','蒸散'],0],
+['有機物を分解して無機物に戻す生物は？',['分解者','生産者','消費者だけ','捕食者だけ'],0],
+['遺伝子の組み合わせを表すものは？',['遺伝子型','表現型','生態系','食物網'],0],
+['水の電気分解で陰極に発生する気体は？',['水素','酸素','窒素','二酸化炭素'],0],
+['酸化とは一般に何が結びつく変化？',['酸素','窒素','水素だけ','塩素だけ'],0],
+['化学変化で原子そのものは？',['種類や数が変わらない','消滅する','別の元素に変わる','質量を失う'],0],
+['中和の進み具合を調べる指示薬として使われるものは？',['BTB溶液','石灰水だけ','ヨウ素液','ベネジクト液'],0],
+['地震のP波とS波のうち速く伝わるのは？',['P波','S波','同じ速さ','場所によるが常にS波'],0],
+['前線が通過した後、気温が下がりやすいのは？',['寒冷前線','温暖前線','停滞前線','どの前線も同じ'],0],
+['電力量を求める式は？',['電力×時間','電圧÷電流','抵抗×電圧','電流÷時間'],0],
+['力学的エネルギーが保存される条件として適切なのは？',['摩擦などでエネルギーが失われない','必ず静止している','質量がゼロ','力が一切はたらかない'],0]
+],
+'all': [
+['植物の光合成に必要な気体は？',['二酸化炭素','酸素','窒素','水素'],0],
+['細胞の活動を調節するつくりは？',['核','細胞壁','液胞','葉緑体'],0],
+['水溶液が電気を通す原因となる粒子は？',['イオン','中性分子だけ','中性子','原子核'],0],
+['酸性の水溶液に共通する性質は？',['青色リトマス紙を赤色にする','赤色リトマス紙を青色にする','必ず無色','必ず気体を出す'],0],
+['電流の単位は？',['A','V','Ω','W'],0],
+['オームの法則を表す式は？',['V=IR','P=I/R','R=VI','I=VR'],0],
+['地震の各地点での揺れの強さは？',['震度','マグニチュード','震源','震央距離'],0],
+['地球が1日に1回転する運動は？',['自転','公転','年周運動','日食'],0],
+['月が満ち欠けして見える理由は？',['太陽・地球・月の位置関係が変わるから','月の形が変わるから','月が自ら光るから','地球の影だけが原因だから'],0],
+['遺伝情報をもつ物質は？',['DNA','タンパク質だけ','脂肪','ブドウ糖'],0],
+['酸とアルカリが反応することは？',['中和','燃焼','蒸留','ろ過'],0],
+['仕事の単位は？',['J','W','A','V'],0],
+['力の大きさを表す単位は？',['N','J','W','Pa'],0],
+['太陽系最大の惑星は？',['木星','地球','火星','水星'],0],
+['食物連鎖の出発点となることが多い生物は？',['植物などの生産者','肉食動物','分解者だけ','寄生虫'],0],
+['水が水蒸気になる変化は？',['蒸発','凝結','凝固','融解'],0],
+['密度を求める式は？',['質量÷体積','体積÷質量','質量×体積','質量＋体積'],0],
+['凸レンズで光が集まる点は？',['焦点','支点','作用点','震央'],0],
+['火山灰が固まってできる岩石は？',['凝灰岩','石灰岩','砂岩','泥岩'],0],
+['地層で一般に古いものは？',['下にある地層','上にある地層','表面の地層','厚い地層'],0],
+['血液中で病原体などから体を守る細胞は？',['白血球','赤血球','血小板','神経細胞'],0],
+['消化された養分が主に吸収される器官は？',['小腸','胃','食道','大腸だけ'],0],
+['植物が水蒸気を放出するはたらきは？',['蒸散','光合成','呼吸','受粉'],0],
+['音が伝わるために必要なものは？',['媒質','真空だけ','光','磁石'],0],
+['電磁石を強くする方法として適切なのは？',['コイルの巻き数や電流を増やす','電流をゼロにする','鉄心を外す','導線を切る'],0]
+],
+'private': [
+['反応前後で原子の種類と数が保存されることを説明する考えは？',['原子の組み替え','原子の消滅','質量の生成','元素の自然変換'],0],
+['遺伝子頻度が偶然によって変動する現象は？',['遺伝的浮動','自然選択だけ','光合成','共生'],0],
+['電池で酸化が起こる電極は一般に？',['負極','正極','両極で必ず同じ','電極では起こらない'],0],
+['化学平衡にある系で濃度を変えたとき、変化を打ち消す向きに移る原理は？',['ルシャトリエの原理','質量保存則','フックの法則','慣性の法則'],0],
+['弱酸の水溶液が一部だけ電離する性質を何という？',['弱電解質','強電解質','非電解質','金属結合'],0],
+['遺伝子の塩基配列の変化は？',['突然変異','蒸散','中和','凝結'],0],
+['生態系で上位の捕食者が減少したとき、下位の生物に連鎖的な影響が及ぶ現象は？',['栄養段階カスケード','蒸発','化学平衡','地層累重'],0],
+['運動エネルギーを表す式は？',['1/2 mv²','mgh','F/a','IV'],0],
+['万有引力の大きさは距離の何乗に反比例する？',['2乗','1乗','3乗','4乗'],0],
+['光が媒質の境界で進む向きを変える現象は？',['屈折','回折だけ','干渉だけ','偏光'],0],
+['波の振動数の単位は？',['Hz','N','J','Pa'],0],
+['放射性同位体が別の原子核へ変化する現象は？',['放射性崩壊','中和','電離のみ','蒸留'],0],
+['地球内部で最も外側にある層は？',['地殻','外核','内核','マントル最深部'],0],
+['プレート境界で海洋プレートが沈み込む場所にできやすい地形は？',['海溝','海嶺','平野','砂丘'],0],
+['地層の年代を化石で推定する際、広い範囲に短期間生息した化石は？',['示準化石','示相化石','生痕化石だけ','鉱物結晶'],0],
+['酵素の働きの特徴として適切なのは？',['特定の基質に作用し、反応を促進する','反応後に必ず消費される','どんな物質にも同じように作用する','高温ほど常に活性が高い'],0],
+['細胞膜を通る物質輸送で、濃度勾配に逆らいエネルギーを使うものは？',['能動輸送','単純拡散','浸透だけ','蒸散'],0],
+['酸化還元反応で電子を失う変化は？',['酸化','還元','中和','加水分解'],0],
+['電磁誘導で誘導電流を強める方法は？',['磁界の変化を速くする','磁石を止める','コイルを外す','回路を開く'],0],
+['交流の周波数を表す単位は？',['Hz','V','A','Ω'],0],
+['熱力学でエネルギー保存を表す法則は？',['熱力学第一法則','ボイルの法則','フックの法則','オームの法則'],0],
+['酸・塩基の強さを表す尺度の一つは？',['pH','震度','電力','湿度'],0],
+['生物多様性の3つのレベルに含まれるものは？',['生態系・種・遺伝子','細胞・原子・分子','陸・海・空','植物・水・土'],0],
+['気体の状態方程式は？',['PV=nRT','F=ma','V=IR','E=mc'],0],
+['自然選択で有利な形質が集団内に広がることを説明する理論は？',['進化論','細胞説だけ','地動説','原子論'],0]
+]
+}
+};
+
+
+bank['社会']={'2':[["日本の都道府県の数は？",["43", "45", "47", "49"],2],["日本の国会を構成する議院は？",["衆議院と参議院", "上院と下院", "内閣と裁判所", "国会と内閣"],0],["日本国憲法の三大原則に含まれるものは？",["国民主権", "君主主権", "身分制度", "植民地主義"],0],["内閣の長は誰？",["内閣総理大臣", "衆議院議長", "最高裁判所長官", "天皇"],0],["法律を制定する国の機関は？",["国会", "内閣", "裁判所", "都道府県"],0],["裁判所が持つ権力は？",["司法権", "立法権", "行政権", "外交権"],0],["日本の標準時子午線が通る市は？",["明石市", "札幌市", "長崎市", "那覇市"],0],["日本で最も面積が大きい都道府県は？",["北海道", "岩手県", "長野県", "東京都"],0],["日本の太平洋側で冬に晴天が多い主な理由は？",["季節風が山地を越える際に水分を失うため", "海流が止まるため", "太陽が近づくため", "台風が発生しないため"],0],["世界で最も面積が大きい大陸は？",["ユーラシア大陸", "アフリカ大陸", "北アメリカ大陸", "南極大陸"],0],["赤道付近に広がる気候帯は？",["熱帯", "寒帯", "冷帯", "乾燥帯のみ"],0],["日本の都道府県で県庁所在地が県名と異なるのは？",["神奈川県", "長野県", "福岡県", "宮城県"],0],["鎌倉幕府を開いた人物は？",["源頼朝", "足利尊氏", "徳川家康", "平清盛"],0],["室町幕府を開いた人物は？",["足利尊氏", "源頼朝", "織田信長", "豊臣秀吉"],0],["江戸幕府を開いた人物は？",["徳川家康", "徳川吉宗", "徳川慶喜", "伊藤博文"],0],["明治政府が藩を廃止し府県を置いた改革は？",["廃藩置県", "地租改正", "版籍奉還のみ", "大政奉還"],0],["第二次世界大戦後に日本で制定された憲法は？",["日本国憲法", "大日本帝国憲法", "十七条憲法", "五箇条の御誓文"],0],["国際連合が設立された年は？",["1945年", "1914年", "1939年", "1955年"],0],["需要が供給を上回ると、一般に価格は？",["上がりやすい", "下がりやすい", "必ず一定", "ゼロになる"],0],["商品を買う側を何という？",["消費者", "生産者", "納税者", "株主"],0],["日本銀行の主な役割は？",["中央銀行として通貨・金融を調整する", "法律を制定する", "裁判を行う", "外交交渉をすべて担当する"],0],["選挙で投票することは政治参加のどの権利に関係する？",["参政権", "請求権", "自由権", "社会権"],0],["地方公共団体の長を選ぶ方法は？",["住民による直接選挙", "国会による指名", "裁判所による任命", "内閣による任命"],0],["地図上で同じ高さの地点を結んだ線は？",["等高線", "経線", "緯線", "境界線"],0],["地球上の位置を緯度と経度で表す基準となる線は？",["赤道と本初子午線", "日付変更線と海岸線", "山脈と河川", "国境線と等高線"],0]],'3':[["日本の都道府県の数は？",["43", "45", "47", "49"],2],["日本の国会を構成する議院は？",["衆議院と参議院", "上院と下院", "内閣と裁判所", "国会と内閣"],0],["日本国憲法の三大原則に含まれるものは？",["国民主権", "君主主権", "身分制度", "植民地主義"],0],["内閣の長は誰？",["内閣総理大臣", "衆議院議長", "最高裁判所長官", "天皇"],0],["法律を制定する国の機関は？",["国会", "内閣", "裁判所", "都道府県"],0],["裁判所が持つ権力は？",["司法権", "立法権", "行政権", "外交権"],0],["日本の標準時子午線が通る市は？",["明石市", "札幌市", "長崎市", "那覇市"],0],["日本で最も面積が大きい都道府県は？",["北海道", "岩手県", "長野県", "東京都"],0],["日本の太平洋側で冬に晴天が多い主な理由は？",["季節風が山地を越える際に水分を失うため", "海流が止まるため", "太陽が近づくため", "台風が発生しないため"],0],["世界で最も面積が大きい大陸は？",["ユーラシア大陸", "アフリカ大陸", "北アメリカ大陸", "南極大陸"],0],["赤道付近に広がる気候帯は？",["熱帯", "寒帯", "冷帯", "乾燥帯のみ"],0],["日本の都道府県で県庁所在地が県名と異なるのは？",["神奈川県", "長野県", "福岡県", "宮城県"],0],["鎌倉幕府を開いた人物は？",["源頼朝", "足利尊氏", "徳川家康", "平清盛"],0],["室町幕府を開いた人物は？",["足利尊氏", "源頼朝", "織田信長", "豊臣秀吉"],0],["江戸幕府を開いた人物は？",["徳川家康", "徳川吉宗", "徳川慶喜", "伊藤博文"],0],["明治政府が藩を廃止し府県を置いた改革は？",["廃藩置県", "地租改正", "版籍奉還のみ", "大政奉還"],0],["第二次世界大戦後に日本で制定された憲法は？",["日本国憲法", "大日本帝国憲法", "十七条憲法", "五箇条の御誓文"],0],["国際連合が設立された年は？",["1945年", "1914年", "1939年", "1955年"],0],["需要が供給を上回ると、一般に価格は？",["上がりやすい", "下がりやすい", "必ず一定", "ゼロになる"],0],["商品を買う側を何という？",["消費者", "生産者", "納税者", "株主"],0],["日本銀行の主な役割は？",["中央銀行として通貨・金融を調整する", "法律を制定する", "裁判を行う", "外交交渉をすべて担当する"],0],["選挙で投票することは政治参加のどの権利に関係する？",["参政権", "請求権", "自由権", "社会権"],0],["地方公共団体の長を選ぶ方法は？",["住民による直接選挙", "国会による指名", "裁判所による任命", "内閣による任命"],0],["地図上で同じ高さの地点を結んだ線は？",["等高線", "経線", "緯線", "境界線"],0],["地球上の位置を緯度と経度で表す基準となる線は？",["赤道と本初子午線", "日付変更線と海岸線", "山脈と河川", "国境線と等高線"],0]],'all':[["日本の都道府県の数は？",["43", "45", "47", "49"],2],["日本の国会を構成する議院は？",["衆議院と参議院", "上院と下院", "内閣と裁判所", "国会と内閣"],0],["日本国憲法の三大原則に含まれるものは？",["国民主権", "君主主権", "身分制度", "植民地主義"],0],["内閣の長は誰？",["内閣総理大臣", "衆議院議長", "最高裁判所長官", "天皇"],0],["法律を制定する国の機関は？",["国会", "内閣", "裁判所", "都道府県"],0],["裁判所が持つ権力は？",["司法権", "立法権", "行政権", "外交権"],0],["日本の標準時子午線が通る市は？",["明石市", "札幌市", "長崎市", "那覇市"],0],["日本で最も面積が大きい都道府県は？",["北海道", "岩手県", "長野県", "東京都"],0],["日本の太平洋側で冬に晴天が多い主な理由は？",["季節風が山地を越える際に水分を失うため", "海流が止まるため", "太陽が近づくため", "台風が発生しないため"],0],["世界で最も面積が大きい大陸は？",["ユーラシア大陸", "アフリカ大陸", "北アメリカ大陸", "南極大陸"],0],["赤道付近に広がる気候帯は？",["熱帯", "寒帯", "冷帯", "乾燥帯のみ"],0],["日本の都道府県で県庁所在地が県名と異なるのは？",["神奈川県", "長野県", "福岡県", "宮城県"],0],["鎌倉幕府を開いた人物は？",["源頼朝", "足利尊氏", "徳川家康", "平清盛"],0],["室町幕府を開いた人物は？",["足利尊氏", "源頼朝", "織田信長", "豊臣秀吉"],0],["江戸幕府を開いた人物は？",["徳川家康", "徳川吉宗", "徳川慶喜", "伊藤博文"],0],["明治政府が藩を廃止し府県を置いた改革は？",["廃藩置県", "地租改正", "版籍奉還のみ", "大政奉還"],0],["第二次世界大戦後に日本で制定された憲法は？",["日本国憲法", "大日本帝国憲法", "十七条憲法", "五箇条の御誓文"],0],["国際連合が設立された年は？",["1945年", "1914年", "1939年", "1955年"],0],["需要が供給を上回ると、一般に価格は？",["上がりやすい", "下がりやすい", "必ず一定", "ゼロになる"],0],["商品を買う側を何という？",["消費者", "生産者", "納税者", "株主"],0],["日本銀行の主な役割は？",["中央銀行として通貨・金融を調整する", "法律を制定する", "裁判を行う", "外交交渉をすべて担当する"],0],["選挙で投票することは政治参加のどの権利に関係する？",["参政権", "請求権", "自由権", "社会権"],0],["地方公共団体の長を選ぶ方法は？",["住民による直接選挙", "国会による指名", "裁判所による任命", "内閣による任命"],0],["地図上で同じ高さの地点を結んだ線は？",["等高線", "経線", "緯線", "境界線"],0],["地球上の位置を緯度と経度で表す基準となる線は？",["赤道と本初子午線", "日付変更線と海岸線", "山脈と河川", "国境線と等高線"],0]]};
+
+function expandQuestionBanks(){
+  for(const level of ['2','3','all','private']){
+    for(const subject of Object.keys(bank)){
+      const base = (extra[level] && extra[level][subject]) ? extra[level][subject] : null;
+      if(!base) continue;
+      const target = base;
+      const rows = bank[subject][level] || [];
+      rows.forEach((r,i)=>target.push(Q(r[0],r[1],r[2], '基礎事項を確認し、設問の条件に合う選択肢を選びます。')));
+    }
+  }
+}
+expandQuestionBanks();
+
+
+if(data["2"] && data["2"]['英語']) data["2"]['英語'][0].qs.push(Q("My sister (　　) tennis every Sunday.",["play", "plays", "playing", "played"],1),Q("We have lived here (　　) 2020.",["for", "since", "during", "from"],1),Q("I was doing my homework when my friend (　　).",["calls", "called", "calling", "call"],1),Q("This is the (　　) movie I have ever seen.",["good", "better", "best", "well"],2),Q("The cake was (　　) by my mother.",["make", "made", "making", "makes"],1),Q("You (　　) study hard if you want to pass.",["should", "may not", "would be", "are"],0),Q("I know the boy (　　) is playing soccer.",["which", "who", "where", "when"],1),Q("She is interested (　　) science.",["at", "on", "in", "for"],2),Q("It is important (　　) water.",["save", "saving", "to save", "saved"],2),Q("I have never (　　) to Hokkaido.",["be", "been", "being", "was"],1),Q("The train was so crowded (　　) I could not sit down.",["that", "because", "if", "though"],0),Q("Please tell me (　　) you came here.",["what", "when", "which", "whose"],1),Q("He runs (　　) than I do.",["fast", "faster", "fastest", "more fast"],1),Q("There are (　　) students in the library today than yesterday.",["few", "fewer", "less", "little"],1),Q("I want something (　　).",["eat", "eating", "to eat", "ate"],2),Q("My father asked me (　　) the door.",["close", "closing", "to close", "closed"],2),Q("If it rains tomorrow, we (　　) at home.",["stay", "stayed", "will stay", "would stayed"],2),Q("This question is too difficult for me (　　).",["answer", "answering", "to answer", "answered"],2),Q("I have known her (　　) five years.",["since", "for", "from", "by"],1),Q("The man (　　) car was stolen called the police.",["who", "whose", "which", "whom"],1),Q("I was surprised (　　) the news.",["at", "in", "to", "for"],0),Q("Would you mind (　　) the window?",["open", "to open", "opening", "opened"],2),Q("She speaks English as (　　) as her brother.",["good", "well", "better", "best"],1),Q("The room must (　　) clean every day.",["keep", "be kept", "kept", "keeping"],1),Q("I am looking forward to (　　) you again.",["see", "seeing", "saw", "seen"],1));
+
+
+if(data["3"] && data["3"]['英語']) data["3"]['英語'][0].qs.push(Q("I wish I (　　) more time to read.",["have", "had", "will have", "am having"],1),Q("The letter (　　) yesterday has not arrived.",["send", "sent", "sending", "to send"],1),Q("No sooner had we arrived (　　) it began to rain.",["when", "than", "then", "while"],1),Q("The problem is difficult, but it is worth (　　).",["solve", "to solve", "solving", "solved"],2),Q("She suggested that he (　　) a doctor.",["see", "sees", "saw", "seeing"],0),Q("The more you practice, the (　　) you become.",["good", "best", "better", "well"],2),Q("I cannot help (　　) when I watch this scene.",["laugh", "to laugh", "laughing", "laughed"],2),Q("He speaks as if he (　　) everything.",["knows", "knew", "has known", "will know"],1),Q("This is the house (　　) roof was damaged.",["who", "which", "whose", "where"],2),Q("Had I known the truth, I (　　) differently.",["act", "will act", "would have acted", "acted"],2),Q("The book is believed (　　) in the 19th century.",["to write", "to have been written", "writing", "written"],1),Q("I would rather you (　　) here tomorrow.",["come", "came", "will come", "coming"],1),Q("Despite (　　) tired, she continued working.",["be", "being", "was", "been"],1),Q("He denied (　　) the window.",["break", "to break", "breaking", "broke"],2),Q("The news made me (　　) what had happened.",["wonder", "to wonder", "wondering", "wondered"],0),Q("It was not until midnight (　　) he returned.",["which", "when", "that", "what"],2),Q("The teacher had us (　　) the passage aloud.",["read", "to read", "reading", "readed"],0),Q("I regret (　　) you that the event is canceled.",["inform", "to inform", "informing", "informed"],1),Q("She is used to (　　) early.",["get up", "getting up", "got up", "gets up"],1),Q("The more carefully you read, the fewer mistakes you (　　).",["make", "made", "will making", "to make"],0),Q("I have no idea (　　) he is absent.",["why", "which", "whose", "what"],0),Q("The speech was so moving that I could not help (　　).",["cry", "to cry", "crying", "cried"],2),Q("This is the first time I (　　) such a beautiful view.",["see", "saw", "have seen", "had see"],2),Q("He insisted on (　　) the bill.",["pay", "to pay", "paying", "paid"],2),Q("All things (　　), the plan seems reasonable.",["consider", "considered", "considering", "to consider"],1));
+
+
+if(data["all"] && data["all"]['英語']) data["all"]['英語'][0].qs.push(Q("She (　　) in this town since she was five.",["lives", "lived", "has lived", "is living"],2),Q("I was happy (　　) your letter.",["receive", "receiving", "to receive", "received"],2),Q("This is the park (　　) we first met.",["which", "where", "who", "whose"],1),Q("If I had more money, I (　　) a new computer.",["buy", "bought", "would buy", "will buy"],2),Q("The window (　　) by the strong wind.",["broke", "was broken", "breaking", "has break"],1),Q("He is taller (　　) his older brother.",["as", "than", "from", "to"],1),Q("I have something important (　　) you.",["tell", "telling", "to tell", "told"],2),Q("The movie was so interesting that I watched it (　　).",["twice", "two", "second", "double"],0),Q("She asked me where I (　　).",["live", "lived", "am living", "will live"],1),Q("I look forward to (　　) from you.",["hear", "hearing", "heard", "be heard"],1),Q("The boy (　　) bike was stolen is my friend.",["who", "whose", "which", "whom"],1),Q("You had better (　　) a doctor.",["see", "to see", "seeing", "saw"],0),Q("English is spoken (　　) many countries.",["at", "by", "in", "on"],2),Q("Neither Tom nor Ken (　　) absent today.",["are", "were", "is", "be"],2),Q("This is the most exciting game I (　　) ever played.",["have", "had", "am", "will"],0),Q("She was too tired (　　) any further.",["walk", "walking", "to walk", "walked"],2),Q("I wonder (　　) he will come.",["if", "what", "which", "whose"],0),Q("The teacher made us (　　) the room.",["clean", "to clean", "cleaning", "cleaned"],0),Q("There used (　　) a small shop here.",["be", "to be", "being", "been"],1),Q("I have not finished my homework (　　).",["already", "yet", "still", "ever"],1),Q("The book is (　　) interesting that I read it twice.",["so", "such", "too", "very"],0),Q("She is one of the students (　　) speak French.",["which", "who", "whose", "whom"],1),Q("He went out without (　　) goodbye.",["say", "to say", "saying", "said"],2),Q("Unless you hurry, you (　　) the bus.",["miss", "missed", "will miss", "would miss"],2),Q("I wish I (　　) how to play the piano.",["know", "knew", "known", "will know"],1));
+
+
+if(data["private"] && data["private"]['英語']) data["private"]['英語'][0].qs.push(Q("Rarely (　　) such a convincing argument.",["I have heard", "have I heard", "I heard", "heard I"],1),Q("The proposal, (　　) at first unrealistic, was eventually adopted.",["regarding", "regarded", "regards", "to regard"],1),Q("Were it not for your advice, I (　　) the opportunity.",["miss", "will miss", "would miss", "would have missed"],2),Q("Not until the data were reexamined (　　) the error.",["they discovered", "did they discover", "they had discover", "discovered they"],1),Q("The book is worth (　　) more than once.",["read", "to read", "reading", "being read"],2),Q("Much as I (　　) his talent, I disagree with his conclusion.",["admire", "am admired", "admiring", "to admire"],0),Q("The committee demanded that the report (　　) revised.",["is", "be", "was", "being"],1),Q("So complex (　　) the issue that no single answer was sufficient.",["was", "were", "is", "has"],0),Q("The scientist devoted herself to (　　) a vaccine.",["develop", "developed", "developing", "development"],2),Q("He talks as though he (　　) the entire incident.",["witnesses", "witnessed", "had witnessed", "has witness"],2),Q("The results are inconsistent with the theory, (　　) further investigation.",["necessitate", "necessitating", "necessitated", "to necessitate"],1),Q("There is little point in (　　) over what cannot be changed.",["worry", "to worry", "worrying", "worried"],2),Q("Only after the experiment was repeated (　　) the pattern.",["they noticed", "did they notice", "noticed they", "they had notice"],1),Q("The candidate gave a speech, the impact of (　　) was considerable.",["that", "which", "whose", "whom"],1),Q("It is essential that every applicant (　　) the form accurately.",["completes", "complete", "completed", "will complete"],1),Q("Far from (　　), the new evidence strengthened the claim.",["weaken", "weakening", "weakened", "to weaken"],1),Q("The more carefully the evidence is examined, the less likely the claim (　　).",["is to hold", "holds", "holding", "to hold"],0),Q("Had the warning been taken seriously, the accident (　　).",["could avoid", "could have been avoided", "will avoid", "is avoided"],1),Q("He objected to the plan on the grounds (　　) it was impractical.",["which", "what", "that", "where"],2),Q("The author uses irony not to dismiss the issue but (　　) its complexity.",["to emphasize", "emphasizing", "emphasized", "emphasis"],0),Q("No matter how persuasive the speaker may sound, claims must be (　　).",["verified", "verifying", "verify", "verification"],0),Q("The evidence is too limited (　　) a definitive conclusion.",["draw", "drawing", "to draw", "drawn"],2),Q("She is credited with (　　) the field of environmental economics.",["found", "to found", "founding", "founded"],2),Q("The policy had unforeseen consequences, many of (　　) were difficult to reverse.",["them", "which", "that", "what"],1),Q("It was not so much a lack of effort (　　) a lack of direction that caused the failure.",["than", "as", "but", "and"],1));
+
+function updateSubjects(){const l=document.getElementById('level').value,s=document.getElementById('subject');const allowed=l==='private'?['数学','英語','国語']:['英語','国語','数学','理科','社会'];s.innerHTML=allowed.map(x=>`<option>${x}</option>`).join('');document.getElementById('levelHint').textContent=l==='private'?'難関私立：数学・英語・国語の3教科から選択できます。思考力・読解力を問う高難度問題です。':l==='all'?'到達度：中1〜中3の重要事項を横断する総合問題です。':`中${l}：中${l}までの学習内容を中心に、基礎から応用まで出題します。`}
+let current=[],answers={},currentSubject='',currentLevel='',timerInterval=null,timeLeft=0;
+function start(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}const l=document.getElementById('level').value,s=document.getElementById('subject').value;currentLevel=l;currentSubject=s;let entries=[];if(l==='1'&&s==='英語')entries=data['1']['英語'];else if(data[l]&&data[l][s])entries=data[l][s];else if(extra[l]&&extra[l][s])entries=[{title:`${s} 総合問題`,passage:'次の各問いに答えなさい。',qs:extra[l][s]}];if(!entries.length){alert('この教科の問題は準備中です。');return;}current=entries;answers={};document.getElementById('setup').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');document.getElementById('tagLevel').textContent=l==='all'?'中学到達度':l==='private'?'難関私立':`中学${l}年`;document.getElementById('tagSubject').textContent=s;const total=current.reduce((a,p)=>a+p.qs.length,0);document.getElementById('examTitle').textContent=`${s} テスト（${total}問）`;document.getElementById('count').textContent='問題を読んで、最も適切な答えを選んでください。';let out='',n=0;current.forEach((p,pi)=>{out+=`<div class="q"><h2>${pi+1}. ${p.title}</h2>${p.passage?`<div class="passage">${p.passage}</div>`:''}`;p.qs.forEach((q,qi)=>{let id=`${pi}-${qi}`;out+=`<div class="q"><div class="qtitle">${++n}. ${q.q}</div><div class="options">${q.opts.map((v,i)=>`<label class="opt"><input type="radio" name="${id}" value="${i}" onchange="answers['${id}']=${i};updateProgress()"> ${'ABCD'[i]}. ${v}</label>`).join('')}</div></div>`});out+='</div>'});document.getElementById('questions').innerHTML=out;updateProgress();
+const minutes=(l==='private'||s==='英語')?60:50;
+timeLeft=minutes*60;updateTimer();
+timerInterval=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timerInterval);timerInterval=null;grade(true);}},1000);
+window.scrollTo(0,0)}
+function updateTimer(){const m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById('timer').textContent=`残り時間 ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;document.getElementById('timer').style.color=timeLeft<=300?'#c0392b':'#4058b5';}
+function updateProgress(){let total=current.reduce((a,p)=>a+p.qs.length,0),done=Object.keys(answers).length;document.getElementById('bar').style.width=(done/total*100)+'%';document.getElementById('count').textContent=`回答済み ${done} / ${total} 問`}
+function grade(timeUp=false){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}let total=0,correct=0,review='';current.forEach((p,pi)=>{review+=`<h3>${p.title}</h3>`;p.qs.forEach((q,qi)=>{let a=answers[`${pi}-${qi}`],ok=a===q.a;total++;if(ok)correct++;review+=`<p>${q.q}<br><b>${ok?'正解':'不正解・未回答'}</b>：${'ABCD'[q.a]}. ${q.opts[q.a]}${q.ex?`<br><span class="muted">解説：${q.ex}</span>`:''}</p>`})});const score=Math.round(correct/total*100);document.getElementById('exam').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('score').textContent=`${score} / 100 点`;document.getElementById('feedback').textContent=`${timeUp?'制限時間終了。':'採点完了。'}正解 ${correct} / ${total} 問。得点は100点満点に換算しています。`;document.getElementById('review').innerHTML=review;window.scrollTo(0,0)}
+function back(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}document.getElementById('exam').classList.add('hidden');document.getElementById('setup').classList.remove('hidden')}function restart(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}document.getElementById('result').classList.add('hidden');document.getElementById('setup').classList.remove('hidden')}
+updateSubjects();</script></body></html>
