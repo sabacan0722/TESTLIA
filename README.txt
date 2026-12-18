@@ -1,22 +1,18 @@
-TESTLIA 接続版スターター
+TESTLIA 教科・テスト機能アップデート
 
-【含まれるもの】
-- index.html：Supabase接続済みのログイン・新規登録・ログアウト画面
-- supabase/schema.sql：プロフィールテーブルとRLS設定
-- この版は認証の土台です。テスト配信・採点・受験履歴・偏差値・管理画面はまだ未実装です。
+内容
+- 5教科の一覧と各教科5問のサンプルテスト
+- 選択式回答、自動採点、正答率、解説
+- Supabaseへの受験履歴保存
+- マイページで最近の受験履歴を表示
 
-【必ず先に行うこと】
-1. Supabase Dashboard > SQL Editor を開く
-2. supabase/schema.sql の中身を貼り付けて Run
-3. 実行が成功したら index.html をGitHubリポジトリの既存index.htmlと置き換えてコミット
-4. GitHub Pagesで公開したサイトを開いて、新規会員登録を試す
+導入手順
+1. SupabaseのSQL Editorで supabase/attempts.sql の内容を実行する。
+2. GitHubの sabacan0722/TESTLIA リポジトリで、現在の index.html をこのZIP内の index.html に置き換える。
+3. 変更をコミットする。
+4. https://sabacan0722.github.io/TESTLIA/ を開き直す。必要ならページを再読み込みする。
 
-【安全性】
-- HTMLに設定しているのはSupabaseの公開可能キー（sb_publishable_）です。
-- sb_secret_ や service_role キーはHTML/GitHubに絶対に入れないでください。
-- profilesテーブルはRLSを有効にし、本人のプロフィールだけ読み取り可能です。
-- 管理者権限はユーザー登録時に自動で付与されません。
-- 実運用前にメール認証、パスワードリセット、管理者権限管理、追加テーブルのRLSを整備してください。
-
-【URL】
-https://zhtfewegrbyqqnwjgfwm.supabase.co
+注意
+- ログイン設定・既存のSupabaseプロジェクト情報は維持している。
+- この版は各教科5問の動作確認用サンプル問題。正式な試験問題は管理者機能から追加する次段階で対応する。
+- attempts.sql は受験履歴の保存に必要。実行前に必ず同梱ファイルの内容を確認できる。

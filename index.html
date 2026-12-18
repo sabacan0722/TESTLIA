@@ -1,22 +1,102 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263b80"><title>TESTLIA</title>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263b80"><title>TESTLIA</title>
 <style>
-:root{--navy:#263b80;--blue:#526fe0;--ink:#17213d;--muted:#68728a;--line:#e5e9f2;--bg:#f5f7fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}button,input{font:inherit}button{cursor:pointer}.top{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 980px)/2));position:sticky;top:0}.brand{font-size:23px;font-weight:950;letter-spacing:.09em;color:var(--navy)}.wrap{width:min(100% - 32px,980px);margin:auto}.hero{margin:28px 0;padding:clamp(28px,6vw,52px);border-radius:24px;background:linear-gradient(120deg,#263b80,#526fe0);color:white}.hero h1{font-size:clamp(30px,6vw,44px);margin:0 0 12px}.hero p{line-height:1.8;color:#e9edff}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,28px);margin:18px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.btn{border:0;border-radius:12px;background:var(--navy);color:white;padding:13px 18px;font-weight:800}.btn.secondary{background:#edf1ff;color:var(--navy)}.btn:disabled{opacity:.5}input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;margin:6px 0 14px;background:white;color:var(--ink)}label{font-size:13px;font-weight:750}.muted{color:var(--muted);font-size:13px;line-height:1.7}.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{padding:10px 13px;border-radius:10px;background:#f0f3ff;color:var(--navy);font-size:13px;margin:12px 0}.error{background:#fff0f0;color:#a12b35}.subject{border:1px solid var(--line);border-radius:14px;background:white;padding:18px;text-align:left;color:var(--ink)}.subject b{display:block;color:var(--navy);font-size:17px}.subject span{font-size:12px;color:var(--muted)}footer{text-align:center;padding:28px;color:#929bb0;font-size:12px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
-</style></head><body>
+:root{--navy:#263b80;--blue:#526fe0;--ink:#17213d;--muted:#68728a;--line:#e5e9f2;--bg:#f5f7fc;--green:#16845b;--red:#b33b45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.top{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 980px)/2));position:sticky;top:0;z-index:2}
+.brand{font-size:23px;font-weight:950;letter-spacing:.09em;color:var(--navy)}.wrap{width:min(100% - 32px,980px);margin:auto}
+.hero{margin:28px 0;padding:clamp(26px,5vw,48px);border-radius:24px;background:linear-gradient(120deg,#263b80,#526fe0);color:white}
+.hero h1{font-size:clamp(28px,5vw,42px);margin:0 0 10px}.hero p{line-height:1.8;color:#e9edff}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,28px);margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.btn{border:0;border-radius:12px;background:var(--navy);color:white;padding:13px 18px;font-weight:800}
+.btn.secondary{background:#edf1ff;color:var(--navy)}.btn:disabled{opacity:.5;cursor:not-allowed}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;margin:6px 0 14px;background:white;color:var(--ink)}
+label{font-size:13px;font-weight:750}.muted{color:var(--muted);font-size:13px;line-height:1.7}.hidden{display:none!important}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.status{padding:10px 13px;border-radius:10px;background:#f0f3ff;color:var(--navy);font-size:13px;margin:12px 0}.error{background:#fff0f0;color:var(--red)}
+.subject{border:1px solid var(--line);border-radius:14px;background:white;padding:18px;text-align:left;color:var(--ink);width:100%;transition:.15s}
+.subject:hover{border-color:#9eaceb;transform:translateY(-1px)}.subject b{display:block;color:var(--navy);font-size:18px;margin-bottom:7px}.subject span{font-size:12px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;background:#edf1ff;color:var(--navy);padding:5px 10px;font-size:12px;font-weight:800}
+.question{border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}.question h3{font-size:16px;line-height:1.7;margin:0 0 14px}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:11px;margin:8px 0;cursor:pointer}
+.choice:has(input:checked){border-color:var(--blue);background:#f3f5ff}.choice input{width:auto;margin:3px 0 0;accent-color:var(--blue)}
+.correct{color:var(--green);font-weight:800}.incorrect{color:var(--red);font-weight:800}
+.result-score{font-size:42px;font-weight:950;color:var(--navy)}footer{text-align:center;padding:28px;color:#929bb0;font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.top{height:58px}}
+</style></head>
+<body>
 <header class="top"><div class="brand">TESTLIA</div><div id="header-user" class="muted">オンライン学力テスト</div></header>
-<main class="wrap"><section class="hero"><p style="letter-spacing:.15em;font-weight:800">LEARN · CHALLENGE · GROW</p><h1>学力を、見える力に。</h1><p>いつでも挑戦できる、あなたのためのオンラインテスト。</p></section>
-<section id="auth" class="panel"><h2 id="auth-title">TESTLIAにログイン</h2><p class="muted">アカウントを作成すると、今後の受験履歴や成績を保存できるようになるよ。</p><div id="message" class="status hidden"></div><label for="email">メールアドレス</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"><label for="password">パスワード（8文字以上）</label><input id="password" type="password" autocomplete="current-password" placeholder="パスワード"><div class="row"><button id="submit" class="btn" onclick="submitAuth()">ログイン</button><button id="toggle" class="btn secondary" onclick="toggleMode()">新規会員登録</button></div><p class="muted">登録後に確認メールが届いた場合は、メール内のリンクを開いてね。</p></section>
-<section id="dashboard" class="hidden"><div class="panel"><div class="row" style="justify-content:space-between"><div><p class="muted">MY PAGE</p><h2>ようこそ、TESTLIAへ！</h2></div><button class="btn secondary" onclick="signOut()">ログアウト</button></div><div id="profile-status" class="status"></div></div><div class="panel"><p class="muted">SUBJECTS</p><h2>教科一覧</h2><div class="grid"><div class="subject"><b>国語</b><span>テスト準備中</span></div><div class="subject"><b>数学</b><span>テスト準備中</span></div><div class="subject"><b>英語</b><span>テスト準備中</span></div><div class="subject"><b>理科</b><span>テスト準備中</span></div><div class="subject"><b>社会</b><span>テスト準備中</span></div></div></div></section></main><footer>© TESTLIA · 学力を、見える力に。</footer>
+<main class="wrap">
+<section class="hero"><p style="letter-spacing:.15em;font-weight:800">LEARN · CHALLENGE · GROW</p><h1>学力を、見える力に。</h1><p>いつでも挑戦できる、あなたのためのオンラインテスト。</p></section>
+<section id="auth" class="panel"><h2 id="auth-title">TESTLIAにログイン</h2><p class="muted">アカウントを作成すると、受験履歴や成績を保存できるよ。</p><div id="message" class="status hidden"></div>
+<label for="email">メールアドレス</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com">
+<label for="password">パスワード（8文字以上）</label><input id="password" type="password" autocomplete="current-password" placeholder="パスワード">
+<div class="row"><button id="submit" class="btn" onclick="submitAuth()">ログイン</button><button id="toggle" class="btn secondary" onclick="toggleMode()">新規会員登録</button></div><p class="muted">登録後に確認メールが届いた場合は、メール内のリンクを開いてね。</p></section>
+
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="row between"><div><p class="muted">MY PAGE</p><h2>ようこそ、TESTLIAへ！</h2></div><button class="btn secondary" onclick="signOut()">ログアウト</button></div><div id="profile-status" class="status"></div></div>
+<div id="home-view">
+<div class="panel"><p class="muted">SUBJECTS</p><h2>教科一覧</h2><p class="muted">受けたい教科を選んでね。各教科にサンプルテストを用意したよ。</p><div id="subjects" class="grid"></div></div>
+<div class="panel"><div class="row between"><h2>最近の受験履歴</h2><button class="btn secondary" onclick="loadHistory()">更新</button></div><div id="history"><p class="muted">履歴を読み込み中...</p></div></div>
+</div>
+<section id="test-view" class="panel hidden"></section>
+<section id="result-view" class="panel hidden"></section>
+</section>
+</main><footer>© TESTLIA · 学力を、見える力に。</footer>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://zhtfewegrbyqqnwjgfwm.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_S-ZVcotjVDP3lRyz6Be2bg_-zPte93W';
 const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let mode='login';const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);let mode='login',currentUser=null,currentSubject=null;
+const tests={
+'国語':{desc:'漢字・語句・読解の基礎',questions:[
+['「おだやか」の意味に最も近いものは？',['静かで落ち着いている','激しく動いている','とても急いでいる','大きな声を出す'],0,'「おだやか」は、静かで落ち着いている様子を表す言葉だよ。'],
+['「努力」の読み方は？',['どりょく','どうりょく','どりき','とうりょく'],0,'「努力」は「どりょく」と読むよ。'],
+['「原因」の反対に近い意味の言葉は？',['結果','理由','事情','目的'],0,'原因によって生じたものが「結果」だよ。'],
+['文章の内容を短くまとめたものを何という？',['要約','引用','比喩','対話'],0,'大切な内容を短くまとめることを要約というよ。'],
+['「山のように高い」の表現技法は？',['直喩','擬人法','倒置法','反復法'],0,'「ように」を使ってたとえる表現は直喩だよ。']]},
+'数学':{desc:'計算・方程式・図形の基礎',questions:[
+['12 + 8 × 3 の答えは？',['36','60','48','40'],0,'かけ算を先に計算するので、12 + 24 = 36。'],
+['x + 7 = 15 のとき、x は？',['8','7','22','9'],0,'両辺から7を引くと x = 8。'],
+['3² + 4² の値は？',['25','49','14','12'],0,'3²=9、4²=16なので、9+16=25。'],
+['三角形の内角の和は？',['180度','90度','270度','360度'],0,'三角形の内角の和はいつでも180度だよ。'],
+['1/2 + 1/4 の答えは？',['3/4','2/6','1/6','1/4'],0,'1/2を2/4にそろえると、2/4+1/4=3/4。']]},
+'英語':{desc:'単語・文法・基本表現',questions:[
+['「私は学生です」を表す英文は？',['I am a student.','I is a student.','I are student.','I student am.'],0,'Iにはbe動詞amを使うよ。'],
+['apple の複数形は？',['apples','applees','apple','applese'],0,'多くの名詞は語尾にsをつけて複数形にするよ。'],
+['「彼は毎日走ります」は？',['He runs every day.','He run every day.','He running every day.','He is run every day.'],0,'主語が三人称単数で現在形なので、runにsがつくよ。'],
+['good の比較級は？',['better','gooder','best','more good'],0,'goodの比較級は不規則変化でbetterだよ。'],
+['「あなたは犬が好きですか？」は？',['Do you like dogs?','Are you like dogs?','Does you like dogs?','You do like dogs?'],0,'一般動詞likeの疑問文はDo you ～?で始めるよ。']]},
+'理科':{desc:'生物・化学・物理・地学の基礎',questions:[
+['植物が光を利用して養分をつくるはたらきは？',['光合成','呼吸','蒸散','発酵'],0,'植物は光エネルギーを使って光合成を行うよ。'],
+['水の化学式は？',['H₂O','CO₂','O₂','NaCl'],0,'水は水素原子2個と酸素原子1個からできているよ。'],
+['力の大きさを表す単位は？',['ニュートン','ワット','ボルト','パスカル'],0,'力の単位はニュートン（N）だよ。'],
+['地球のまわりを回る天体は？',['月','太陽','火星','金星'],0,'月は地球の衛星だよ。'],
+['電流の単位は？',['アンペア','メートル','グラム','ジュール'],0,'電流の単位はアンペア（A）だよ。']]},
+'社会':{desc:'地理・歴史・公民の基礎',questions:[
+['日本の首都は？',['東京','京都','大阪','札幌'],0,'日本の首都は東京だよ。'],
+['日本で最も面積が大きい都道府県は？',['北海道','岩手県','長野県','新潟県'],0,'北海道は日本で最も面積が大きい都道府県だよ。'],
+['江戸幕府を開いた人物は？',['徳川家康','織田信長','豊臣秀吉','徳川吉宗'],0,'徳川家康が1603年に江戸幕府を開いたよ。'],
+['日本国憲法の三大原則に含まれないものは？',['財閥解体','国民主権','基本的人権の尊重','平和主義'],0,'三大原則は国民主権・基本的人権の尊重・平和主義だよ。'],
+['国会は何権を担当する機関？',['立法権','行政権','司法権','監督権'],0,'国会は法律を制定する立法権を担当するよ。']]}
+};
 function message(t,err=false){$('message').textContent=t;$('message').classList.remove('hidden');$('message').classList.toggle('error',err)}
 window.toggleMode=()=>{mode=mode==='login'?'signup':'login';$('auth-title').textContent=mode==='login'?'TESTLIAにログイン':'TESTLIAの新規会員登録';$('submit').textContent=mode==='login'?'ログイン':'登録する';$('toggle').textContent=mode==='login'?'新規会員登録':'ログインに戻る';$('message').classList.add('hidden')};
 window.submitAuth=async()=>{let email=$('email').value.trim(),password=$('password').value;if(!email||password.length<8){message('メールアドレスと8文字以上のパスワードを入力してね。',true);return}$('submit').disabled=true;try{let r=mode==='signup'?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});if(r.error)throw r.error;if(mode==='signup'&&!r.data.session)message('登録を受け付けたよ！確認メールのリンクを開いてからログインしてね。');else await showDashboard(r.data.user)}catch(e){message(e.message||'処理に失敗しました。',true)}finally{$('submit').disabled=false}};
-async function showDashboard(user){$('auth').classList.add('hidden');$('dashboard').classList.remove('hidden');$('header-user').textContent=user.email;$('profile-status').textContent='ログイン中：'+user.email}
-window.signOut=async()=>{await supabase.auth.signOut();$('dashboard').classList.add('hidden');$('auth').classList.remove('hidden');$('header-user').textContent='オンライン学力テスト'};
+async function showDashboard(user){currentUser=user;$('auth').classList.add('hidden');$('dashboard').classList.remove('hidden');$('header-user').textContent=user.email;$('profile-status').textContent='ログイン中：'+user.email;renderSubjects();showHome();await loadHistory()}
+window.signOut=async()=>{await supabase.auth.signOut();currentUser=null;$('dashboard').classList.add('hidden');$('auth').classList.remove('hidden');$('header-user').textContent='オンライン学力テスト'};
+function renderSubjects(){$('subjects').innerHTML=Object.entries(tests).map(([name,t])=>`<button class="subject" onclick="openSubject('${name}')"><b>${name}</b><span>${t.desc}</span><br><span class="tag">サンプルテスト · 5問</span></button>`).join('')}
+function showHome(){$('home-view').classList.remove('hidden');$('test-view').classList.add('hidden');$('result-view').classList.add('hidden')}
+window.openSubject=(name)=>{currentSubject=name;const t=tests[name];$('home-view').classList.add('hidden');$('result-view').classList.add('hidden');$('test-view').classList.remove('hidden');$('test-view').innerHTML=`<div class="row between"><span class="tag">${name}</span><button class="btn secondary" onclick="goHome()">教科一覧へ戻る</button></div><h2>${name}・基礎チェックテスト</h2><p class="muted">${t.desc} ／ 全${t.questions.length}問・各1点</p><form id="quiz-form">${t.questions.map((q,i)=>`<div class="question"><h3>第${i+1}問　${q[0]}</h3>${q[1].map((c,j)=>`<label class="choice"><input type="radio" name="q${i}" value="${j}"><span>${['①','②','③','④'][j]} ${c}</span></label>`).join('')}</div>`).join('')}<div class="row"><button class="btn" type="button" onclick="gradeTest()">採点する</button><button class="btn secondary" type="button" onclick="goHome()">中断して戻る</button></div></form>`;window.scrollTo({top:0,behavior:'smooth'})};
+window.goHome=()=>{showHome();window.scrollTo({top:0,behavior:'smooth'})};
+window.gradeTest=async()=>{const t=tests[currentSubject];let answers=[],score=0;for(let i=0;i<t.questions.length;i++){const picked=document.querySelector(`input[name="q${i}"]:checked`);const val=picked?Number(picked.value):null;answers.push(val);if(val===t.questions[i][2])score++}
+$('test-view').classList.add('hidden');$('result-view').classList.remove('hidden');$('result-view').innerHTML=`<div class="row between"><span class="tag">${currentSubject}</span><button class="btn secondary" onclick="goHome()">教科一覧へ戻る</button></div><p class="muted">RESULT</p><h2>テスト結果</h2><div class="result-score">${score} / ${t.questions.length} 点</div><p>${Math.round(score/t.questions.length*100)}% 正解</p><div id="save-status" class="status">成績を保存しています...</div><h3>解答・解説</h3>${t.questions.map((q,i)=>`<div class="question"><p><b>第${i+1}問</b>　${q[0]}</p><p class="${answers[i]===q[2]?'correct':'incorrect'}">${answers[i]===q[2]?'正解！':'不正解'}　あなたの回答：${answers[i]===null?'未回答':q[1][answers[i]]}</p><p>正解：${q[1][q[2]]}</p><p class="muted">${q[3]}</p></div>`).join('')}`;
+try{const {error}=await supabase.from('attempts').insert({user_id:currentUser.id,subject:currentSubject,score,total:t.questions.length,answers});if(error)throw error;$('save-status').textContent='成績を保存したよ！マイページの受験履歴から確認できるよ。'}catch(e){$('save-status').textContent='テストは採点できたけど、成績のクラウド保存に失敗したよ。Supabaseの追加SQLを実行してね。詳細：'+e.message;$('save-status').classList.add('error')}
+await loadHistory();window.scrollTo({top:0,behavior:'smooth'})};
+window.loadHistory=async()=>{if(!currentUser)return;const box=$('history');box.innerHTML='<p class="muted">読み込み中...</p>';const {data,error}=await supabase.from('attempts').select('subject,score,total,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(10);if(error){box.innerHTML='<p class="muted">受験履歴は、追加SQLを実行すると利用できるようになるよ。</p>';return}if(!data.length){box.innerHTML='<p class="muted">まだ受験履歴はありません。教科を選んで最初のテストに挑戦しよう！</p>';return}box.innerHTML=data.map(x=>`<div class="row between" style="padding:12px 0;border-bottom:1px solid var(--line)"><div><b>${x.subject}</b><div class="muted">${new Date(x.created_at).toLocaleString('ja-JP')}</div></div><b>${x.score} / ${x.total} 点</b></div>`).join('')};
 const {data:{session}}=await supabase.auth.getSession();if(session)await showDashboard(session.user);supabase.auth.onAuthStateChange((_event,s)=>{if(s)showDashboard(s.user)});
 </script></body></html>
