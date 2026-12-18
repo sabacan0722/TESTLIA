@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TESTLIA｜学力テスト</title>
 <style>
-:root{--navy:#101b3d;--blue:#4968d8;--pale:#eef2ff;--ink:#202944;--muted:#69738b}*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}header{background:linear-gradient(120deg,#101b3d,#263e83);color:white;padding:22px max(18px,calc((100% - 900px)/2))}header b{font-size:22px;letter-spacing:2px}header small{display:block;color:#cbd5ff;margin-top:4px}main{max-width:900px;margin:22px auto;padding:0 14px}.panel{background:white;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #15234b0c}h1{font-size:22px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:14px}select,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #d8deed;background:white;color:var(--ink)}button{background:var(--blue);border:0;color:white;font-weight:700;cursor:pointer}.secondary{background:#e9edfa;color:#24376e}.controls{display:flex;gap:10px;flex-wrap:wrap}.controls select{flex:1;min-width:150px}.progress{height:8px;background:#e8ecf6;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:#4968d8;width:0}.q{padding:16px 0;border-top:1px solid #edf0f6}.q:first-child{border-top:0}.qtitle{font-weight:700;margin-bottom:10px;white-space:pre-wrap;line-height:1.7}.q .tag{margin:0 0 9px;display:inline-block}.passage{background:#f5f7ff;border-left:4px solid #637ce0;padding:14px;border-radius:8px;line-height:1.8;margin:12px 0;white-space:pre-wrap}.options{display:grid;gap:8px}.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid #e1e6f1;border-radius:10px;padding:10px;cursor:pointer}.opt input{margin-top:5px}footer{text-align:center;color:#8790a5;font-size:12px;padding:20px}.hidden{display:none}.tag{display:inline-block;background:#edf1ff;color:#4058b5;padding:4px 9px;border-radius:20px;font-size:12px;margin-right:6px}#timer{font-size:18px;color:#4058b5;font-variant-numeric:tabular-nums}.result{font-size:28px;font-weight:800;color:#4058b5}.hint{background:#fff8e8;border-radius:10px;padding:11px;font-size:13px;color:#76551b;margin-top:12px}.rubric-box{background:#f6f8fd;border:1px solid #e3e9f5;border-radius:12px;padding:12px;margin-top:10px}.rubric-title{font-size:13px;font-weight:800;color:#33466d;margin-bottom:8px}.rubric-box .opt{background:#fff}.question-score{font-weight:700;color:#4058b5}.model-answer{background:#f3f7ff;border-left:3px solid #6686d5;padding:10px 12px;border-radius:7px;margin-top:8px;font-size:14px;line-height:1.7}
+:root{--navy:#101b3d;--blue:#4968d8;--pale:#eef2ff;--ink:#202944;--muted:#69738b}*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}header{background:linear-gradient(120deg,#101b3d,#263e83);color:white;padding:22px max(18px,calc((100% - 900px)/2))}header b{font-size:22px;letter-spacing:2px}header small{display:block;color:#cbd5ff;margin-top:4px}main{max-width:900px;margin:22px auto;padding:0 14px}.panel{background:white;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #15234b0c}h1{font-size:22px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted);font-size:14px}select,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #d8deed;background:white;color:var(--ink)}button{background:var(--blue);border:0;color:white;font-weight:700;cursor:pointer}.secondary{background:#e9edfa;color:#24376e}.controls{display:flex;gap:10px;flex-wrap:wrap}.controls select{flex:1;min-width:150px}.progress{height:8px;background:#e8ecf6;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:#4968d8;width:0}.q{padding:16px 0;border-top:1px solid #edf0f6}.q:first-child{border-top:0}.qtitle{font-weight:700;margin-bottom:10px;white-space:pre-wrap;line-height:1.7}.q .tag{margin:0 0 9px;display:inline-block}.passage{background:#f5f7ff;border-left:4px solid #637ce0;padding:14px;border-radius:8px;line-height:1.8;margin:12px 0;white-space:pre-wrap}.options{display:grid;gap:8px}.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid #e1e6f1;border-radius:10px;padding:10px;cursor:pointer}.opt input{margin-top:5px}footer{text-align:center;color:#8790a5;font-size:12px;padding:20px}.hidden{display:none}.tag{display:inline-block;background:#edf1ff;color:#4058b5;padding:4px 9px;border-radius:20px;font-size:12px;margin-right:6px}#timer{font-size:18px;color:#4058b5;font-variant-numeric:tabular-nums}.result{font-size:28px;font-weight:800;color:#4058b5}.hint{background:#fff8e8;border-radius:10px;padding:11px;font-size:13px;color:#76551b;margin-top:12px}.rubric-box{background:#f6f8fd;border:1px solid #e3e9f5;border-radius:12px;padding:12px;margin-top:10px}.rubric-title{font-size:13px;font-weight:800;color:#33466d;margin-bottom:8px}.rubric-box .opt{background:#fff}.question-score{font-weight:700;color:#4058b5}.big-question{border-top:3px solid #dbe5f7;margin-top:22px;padding-top:18px}.big-question>h2{font-size:20px;color:#20345c;margin-bottom:8px}.big-question>.tag{margin-bottom:8px}.big-question>.q{padding:14px 0}.model-answer{background:#f3f7ff;border-left:3px solid #6686d5;padding:10px 12px;border-radius:7px;margin-top:8px;font-size:14px;line-height:1.7}
 
 /* TESTLIA homepage / panel layout */
 body{background:#f3f6fc;color:#1c2c4d}
@@ -901,6 +901,59 @@ for (const [level, subjects] of Object.entries(skillTasks)) variedTasks[level]['
 for (const [level, groups] of Object.entries(japaneseTasks)) variedTasks[level]['国語'].push(...groups);
 
 addVariedTasks();
+
+// 大問・小問構成への再編成（既存問題を保持し、分野ごとにまとまりを作る）
+const jpNum = n => ['一','二','三','四','五','六','七','八'][n-1] || String(n);
+function splitIntoGroups(qs, specs){
+  const groups=[]; let rest=qs.slice();
+  for(const spec of specs){
+    const picked=[]; const keep=[];
+    for(const q of rest){ if(spec.test(q) && picked.length<spec.max) picked.push(q); else keep.push(q); }
+    rest=keep;
+    if(picked.length) groups.push({title:spec.title,passage:spec.passage,qs:picked});
+  }
+  if(rest.length) groups.push({title:'総合確認・応用問題',passage:'これまでに学習した内容を組み合わせて、次の問いに答えなさい。',qs:rest});
+  return groups;
+}
+// 理科：一つの実験・観察を一つの大問として扱う。
+if(data['1']?.['理科']){
+ const qs=data['1']['理科'].flatMap(g=>g.qs);
+ data['1']['理科']=splitIntoGroups(qs,[
+  {title:'植物のつくりとはたらきを調べる実験',max:7,test:q=>/植物|光合成|蒸散|顕微鏡|生物/.test(q.kind||''),passage:'同じ種類の植物を用意し、葉のつき方や根のつくりを観察した。また、葉に光を当てた場合と当てない場合を比べ、植物の成長や水の移動との関係を調べた。観察した事実をもとに、植物のつくりとはたらきについて考えなさい。'},
+  {title:'物質の性質と水溶液を調べる実験',max:8,test:q=>/物質|状態変化|気体|密度|化学変化|水溶液|質量/.test(q.kind||''),passage:'数種類の物質を水に入れたり、加熱したりして変化を観察した。発生した気体の性質や、物質を溶かす前後の質量にも注目した。実験器具の扱いと結果の読み取りを踏まえて、次の問いに答えなさい。'},
+  {title:'光・音・力・電流の実験',max:7,test:q=>/力|光|音|電流|回路/.test(q.kind||''),passage:'鏡に光を当てる実験、音の伝わり方を調べる実験、回路に電流を流す実験を行った。条件を一つずつ変え、観察・測定した結果から、光や音、電流などの性質を考察しなさい。'},
+  {title:'地層・地震・火山・天気の観察',max:7,test:q=>/地層|火山|地震|天気|天体|月/.test(q.kind||''),passage:'ある地域の地形や地層を観察し、地震の記録や天気図、月の見え方も資料で確認した。観察結果や資料に表れた特徴を読み取り、地球や宇宙の変化について答えなさい。'},
+  {title:'観察方法・実験の計画と考察',max:10,test:q=>/実験|安全|分類|器具/.test(q.kind||''),passage:'理科の実験では、目的に合った器具を選び、安全に操作し、比べたい条件以外をできるだけそろえることが大切である。実験の進め方や結果の記録について、次の問いに答えなさい。'}
+ ]);
+}
+// 国語：中1の説明文を十分な分量にし、同じ本文を複数の小問で読む構成にする。
+if(data['1']?.['国語']){
+ const reading=data['1']['国語'].find(g=>/本文抜き出し/.test(g.title));
+ if(reading) reading.passage='地域の公園は、遊具で遊んだり散歩をしたりする場所である。しかし、公園の役割はそれだけではない。近所に住む人が顔を合わせ、世代の違う人どうしが自然に言葉を交わす場所にもなっている。ところが、近所づきあいが少なくなると、公園を訪れる人も決まった顔ぶれになり、新しく来た人は参加しにくいと感じることがある。そこで、ある町内会では、月に一度、住民が集まって花壇の手入れをする活動を始めた。花を植える人、水を運ぶ人、道具を片付ける人など、それぞれができることを分担した。活動には子どもから高齢者まで参加し、作業の後には公園の使い方について意見を出し合った。初めは会話が少なかった参加者も、何度か顔を合わせるうちに、学校のことや地域の出来事について話すようになった。参加した人からは、「花壇がきれいになっただけでなく、顔見知りが増え、公園に来るのが楽しみになった」という声が聞かれた。この活動から分かるのは、場所を整えることと、人のつながりを育てることは別々ではないという点である。誰かが用意した設備を利用するだけでなく、自分たちで少しずつ手を加えることで、その場所に親しみを感じるようになる。地域の場所を大切にするためには、建物や遊具を整えるだけでなく、そこに関わる人どうしが参加できる機会をつくることも重要なのである。';
+}
+// 数学：大問一を計算・基本小問集合とし、配点を約50点に固定。残りを応用分野へ配分。
+for(const level of ['1','2','3','all','private']){
+ const groups=data[level]?.['数学']; if(!groups?.length) continue;
+ const qs=groups.flatMap(g=>g.qs);
+ const cut=Math.ceil(qs.length/2);
+ const first=qs.slice(0,cut), rest=qs.slice(cut);
+ const chunks=[]; const size=Math.ceil(rest.length/3);
+ for(let i=0;i<rest.length;i+=size) chunks.push(rest.slice(i,i+size));
+ const titles=['文章題・式の活用','関数・図形の問題','データ・確率・応用問題'];
+ data[level]['数学']=[{title:'計算・基本小問集合',passage:'次の計算や基本事項に答えなさい。途中式が必要な問題は、考え方が分かるように整理しなさい。',weight:50,qs:first},...chunks.map((chunk,i)=>({title:titles[i]||'総合応用問題',passage:'条件を整理し、必要に応じて式や図、表を用いて考えなさい。',weight:50/chunks.length,qs:chunk}))];
+}
+// 社会：地理・歴史・公民のまとまりを大問にする（中1）。
+if(data['1']?.['社会']){
+ const qs=data['1']['社会'].flatMap(g=>g.qs);
+ data['1']['社会']=splitIntoGroups(qs,[
+  {title:'世界と日本の地理・地図の読み取り',max:10,test:q=>/地理/.test(q.kind||''),passage:'地図や気候の資料を使って、世界と日本の位置、地形、気候、産業の特色を調べる。資料から分かることをもとに、次の問いに答えなさい。'},
+  {title:'古代から中世までの歴史',max:10,test:q=>/歴史・古代|歴史・中世/.test(q.kind||''),passage:'年表や歴史資料を参考に、古代から中世にかけての政治や社会の変化を確認する。出来事の順序や人物の働きに注目して答えなさい。'},
+  {title:'近世・近代の歴史と資料',max:8,test:q=>/歴史・近世|歴史・近代|歴史・資料/.test(q.kind||''),passage:'近世から近代にかけて、政治のしくみや人々の暮らしは変化した。年表や資料を読み、改革や制度の目的を考えなさい。'},
+  {title:'政治のしくみと基本的人権',max:10,test:q=>/公民/.test(q.kind||''),passage:'社会のきまりや政治のしくみは、人々が安心して暮らすために設けられている。憲法や政治参加、地方自治の基本を踏まえて答えなさい。'}
+ ]);
+}
+// 各テストの大問番号・配点を表示するためのメタデータを補う。
+
 function normAnswer(v){return String(v??'').normalize('NFKC').replace(/[\s　。、．，,]/g,'').toLowerCase();}
 function setShortAnswer(id,value){answers[id]=value;updateProgress();}
 function setWritingAnswer(id,field,value){const cur=answers[id]&&typeof answers[id]==='object'?answers[id]:{text:'',checks:[]};cur[field]=value;answers[id]=cur;updateProgress();}
@@ -911,7 +964,7 @@ function chooseSubject(subject){document.getElementById('subject').value=subject
 function renderSubjectCards(){const s=document.getElementById('subject').value,host=document.getElementById('subjectCards');const icons={'英語':'🌐','国語':'📖','数学':'📐','理科':'🔬','社会':'🌏'};host.innerHTML=[...document.getElementById('subject').options].map(o=>`<button type="button" class="subject-card ${o.value===s?'selected':''}" onclick="chooseSubject('${o.value}')"><span class="subject-icon">${icons[o.value]||'📚'}</span><strong>${o.value}</strong></button>`).join('');}
 function updateSubjects(){const l=document.getElementById('level').value,s=document.getElementById('subject');const allowed=l==='private'?['数学','英語','国語']:['英語','国語','数学','理科','社会'];const old=s.value;s.innerHTML=allowed.map(x=>`<option>${x}</option>`).join('');if(allowed.includes(old))s.value=old;else s.value=allowed[0];document.getElementById('levelHint').textContent=l==='private'?'難関私立：数学・英語・国語の3教科から選択できます。思考力・読解力を問う高難度問題です。':l==='all'?'到達度：中1〜中3の重要事項を横断する総合問題です。':`中${l}：中${l}までの学習内容を中心に、基礎から応用まで出題します。`;if(document.getElementById('subjectCards'))renderSubjectCards();}
 let current=[],answers={},currentSubject='',currentLevel='',timerInterval=null,timeLeft=0;
-function start(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}const l=document.getElementById('level').value,s=document.getElementById('subject').value;currentLevel=l;currentSubject=s;let entries=[];if(l==='1'&&s==='英語')entries=data['1']['英語'];else if(data[l]&&data[l][s])entries=data[l][s];else if(extra[l]&&extra[l][s])entries=[{title:`${s} 総合問題`,passage:'次の各問いに答えなさい。',qs:extra[l][s]}];if(!entries.length){alert('この教科の問題は準備中です。');return;}current=entries;answers={};document.getElementById('setup').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');document.getElementById('tagLevel').textContent=l==='all'?'中学到達度':l==='private'?'難関私立':`中学${l}年`;document.getElementById('tagSubject').textContent=s;const total=current.reduce((a,p)=>a+p.qs.length,0);document.getElementById('examTitle').textContent=`${s} テスト（${total}問）`;document.getElementById('count').textContent='選択・入力・記述など、問題ごとの指示に従って解答してください。';let out='',n=0;current.forEach((p,pi)=>{out+=`<div class="q"><h2>${pi+1}. ${p.title}</h2>${p.passage?`<div class="passage">${p.passage}</div>`:''}`;p.qs.forEach((q,qi)=>{let id=`${pi}-${qi}`;out+=`<div class="q"><div class="qtitle">${++n}. ${q.q}</div>${q.kind?`<span class="tag">${q.kind}</span>`:''}`;if(q.type==='short'){out+=`<input class="written-answer" type="text" placeholder="${q.kind==='空欄補充'?'空欄に入る語句を入力':'解答を入力'}" oninput="setShortAnswer('${id}',this.value)" style="width:100%;padding:12px;border:1px solid #d8deed;border-radius:10px;font:inherit">`;}else if(q.type==='writing'){out+=`<textarea class="written-answer" rows="5" placeholder="ここに文章を書いてください" oninput="setWritingAnswer('${id}','text',this.value)" style="width:100%;padding:12px;border:1px solid #d8deed;border-radius:10px;font:inherit"></textarea><div class="rubric-box"><div class="rubric-title">採点基準（満たしている項目にチェックすると部分点が加算されます）</div><div class="muted" style="margin-bottom:8px">各項目を個別に評価します。内容の正しさは採点者が確認してください。</div><div class="options">${q.rubric.map((r,ri)=>`<label class="opt"><input type="checkbox" onchange="setWritingCheck('${id}',${ri},this.checked)"> ${r}</label>`).join('')}</div></div>`;}else{out+=`<div class="options">${q.opts.map((v,i)=>`<label class="opt"><input type="radio" name="${id}" value="${i}" onchange="answers['${id}']=${i};updateProgress()"> ${'ABCD'[i]}. ${v}</label>`).join('')}</div>`;}out+='</div>';});out+='</div>'});document.getElementById('questions').innerHTML=out;updateProgress();
+function start(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}const l=document.getElementById('level').value,s=document.getElementById('subject').value;currentLevel=l;currentSubject=s;let entries=[];if(l==='1'&&s==='英語')entries=data['1']['英語'];else if(data[l]&&data[l][s])entries=data[l][s];else if(extra[l]&&extra[l][s])entries=[{title:`${s} 総合問題`,passage:'次の各問いに答えなさい。',qs:extra[l][s]}];if(!entries.length){alert('この教科の問題は準備中です。');return;}current=entries;answers={};document.getElementById('setup').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');document.getElementById('tagLevel').textContent=l==='all'?'中学到達度':l==='private'?'難関私立':`中学${l}年`;document.getElementById('tagSubject').textContent=s;const total=current.reduce((a,p)=>a+p.qs.length,0);document.getElementById('examTitle').textContent=`${s} テスト（${total}問）`;document.getElementById('count').textContent='選択・入力・記述など、問題ごとの指示に従って解答してください。';let out='',n=0;current.forEach((p,pi)=>{const groupPoints=p.weight!=null?p.weight:(100/current.length);out+=`<div class="q big-question"><h2>大問${jpNum(pi+1)}　${p.title}</h2><span class="tag">配点 ${(Math.round(groupPoints*10)/10)}点</span>${p.passage?`<div class="passage">${p.passage}</div>`:''}`;p.qs.forEach((q,qi)=>{let id=`${pi}-${qi}`;out+=`<div class="q"><div class="qtitle">問${qi+1}　${q.q}</div>${q.kind?`<span class="tag">${q.kind}</span>`:''}`;if(q.type==='short'){out+=`<input class="written-answer" type="text" placeholder="${q.kind==='空欄補充'?'空欄に入る語句を入力':'解答を入力'}" oninput="setShortAnswer('${id}',this.value)" style="width:100%;padding:12px;border:1px solid #d8deed;border-radius:10px;font:inherit">`;}else if(q.type==='writing'){out+=`<textarea class="written-answer" rows="5" placeholder="ここに文章を書いてください" oninput="setWritingAnswer('${id}','text',this.value)" style="width:100%;padding:12px;border:1px solid #d8deed;border-radius:10px;font:inherit"></textarea><div class="rubric-box"><div class="rubric-title">採点基準（満たしている項目にチェックすると部分点が加算されます）</div><div class="muted" style="margin-bottom:8px">各項目を個別に評価します。内容の正しさは採点者が確認してください。</div><div class="options">${q.rubric.map((r,ri)=>`<label class="opt"><input type="checkbox" onchange="setWritingCheck('${id}',${ri},this.checked)"> ${r}</label>`).join('')}</div></div>`;}else{out+=`<div class="options">${q.opts.map((v,i)=>`<label class="opt"><input type="radio" name="${id}" value="${i}" onchange="answers['${id}']=${i};updateProgress()"> ${'ABCD'[i]}. ${v}</label>`).join('')}</div>`;}out+='</div>';});out+='</div>'});document.getElementById('questions').innerHTML=out;updateProgress();
 const minutes=(l==='private'||s==='英語')?60:50;
 timeLeft=minutes*60;updateTimer();
 timerInterval=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timerInterval);timerInterval=null;grade(true);}},1000);
@@ -921,6 +974,9 @@ function updateProgress(){let total=current.reduce((a,p)=>a+p.qs.length,0),done=
 function grade(timeUp=false){
  if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
  let total=0,earned=0,correct=0,review='';
+ const totalQuestions=current.reduce((n,g)=>n+g.qs.length,0);
+ const groupWeights=current.map(g=>g.weight!=null?g.weight:(100/current.length));
+ const weightSum=groupWeights.reduce((a,b)=>a+b,0)||100;
  current.forEach((p,pi)=>{
   review+=`<h3>${p.title}</h3>`;
   p.qs.forEach((q,qi)=>{
@@ -938,7 +994,7 @@ function grade(timeUp=false){
     detail=`<b>${ok?'正解':'不正解・未回答'}</b>：${'ABCD'[q.a]}. ${q.opts[q.a]}`;
    }
    earned+=fraction;
-   const perQuestion=100/Math.max(1,current.reduce((n,g)=>n+g.qs.length,0));
+   const perQuestion=(groupWeights[pi]/weightSum*100)/Math.max(1,p.qs.length);
    const points=(fraction*perQuestion).toFixed(1);
    review+=`<p>${q.q}<br><span class="question-score">得点換算：${points} / ${perQuestion.toFixed(1)}点</span><br>${detail}${q.ex?`<br><span class="muted">解説・採点のポイント：${q.ex}</span>`:''}</p>`;
   });
@@ -947,7 +1003,7 @@ function grade(timeUp=false){
  document.getElementById('exam').classList.add('hidden');document.getElementById('result').classList.remove('hidden');
  document.getElementById('score').textContent=`${score} / 100 点`;
  document.getElementById('feedback').textContent=`${timeUp?'制限時間終了。':'採点完了。'}選択・短答の正解 ${correct} 問。記述・作文は採点基準の達成度に応じて部分点を反映しています。`;
- document.getElementById('review').innerHTML=review+`<div class="hint">採点について：各問題を均等配点で100点に換算しています。記述・作文はチェックされた採点観点の割合で部分点を計算します。正確な内容評価には、模範解答・採点ポイントを確認した人による判断が必要です。</div>`;
+ document.getElementById('review').innerHTML=review+`<div class="hint">採点について：大問ごとの配点に従って100点に換算しています。数学は大問一を50点、残りの大問を合計50点に設定しています。記述・作文はチェックされた採点観点の割合で部分点を計算します。正確な内容評価には、模範解答・採点ポイントを確認した人による判断が必要です。</div>`;
  window.scrollTo(0,0);
 }
 function back(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}document.getElementById('exam').classList.add('hidden');document.getElementById('setup').classList.remove('hidden')}function restart(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}document.getElementById('result').classList.add('hidden');document.getElementById('setup').classList.remove('hidden')}
