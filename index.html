@@ -41,6 +41,10 @@ main{max-width:1080px;margin:26px auto 40px;padding:0 18px}
 #exam.panel,#result.panel{background:#fff;border:1px solid #e6ebf5;border-radius:20px;box-shadow:0 8px 24px #18376a0b;padding:clamp(18px,3vw,28px)}
 @media(max-width:700px){.level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-section{padding:17px}.hero{border-radius:19px}.start-row{align-items:stretch}.start-row button{width:100%}}
 @media(max-width:390px){.level-grid{grid-template-columns:1fr 1fr}.level-card{padding:13px 11px}.level-card strong{font-size:14px}}
+
+.diagram-panel{margin:14px 0 18px;padding:14px;background:#f8faff;border:1px solid #dce4f5;border-radius:14px;overflow-x:auto}
+.diagram-panel svg{display:block;width:100%;max-width:620px;height:auto;margin:auto}
+@media(max-width:520px){.diagram-panel{padding:8px}.diagram-panel svg{min-width:300px}}
 </style></head><body>
 <header><b>TESTLIA</b><small>中学生向けオンライン学力テスト</small></header><main>
 <section class="panel" id="setup">
@@ -952,7 +956,100 @@ if(data['1']?.['社会']){
   {title:'政治のしくみと基本的人権',max:10,test:q=>/公民/.test(q.kind||''),passage:'社会のきまりや政治のしくみは、人々が安心して暮らすために設けられている。憲法や政治参加、地方自治の基本を踏まえて答えなさい。'}
  ]);
 }
+// 難関私立：実際の入試を意識した長文・融合問題を追加し、各教科38問を目標にする。
+const privateAdvanced = {
+'英語': [{title:'Advanced Reading：Urban Design and Shared Responsibility',passage:'When a city redesigns a public space, the success of the project cannot be measured only by how attractive the place looks immediately after construction. A square may be beautifully designed, yet remain unused if people feel that it does not meet their needs. In one town, planners first proposed removing several benches because they believed the area should be kept open for events. Residents, however, explained that older people used the benches while waiting for buses and that parents relied on them when accompanying young children. The planners changed the design after listening to these experiences. The result was not simply a compromise between two opinions. It was a different understanding of what the square was for. This example suggests that public design is not a task completed by experts alone. Knowledge gained through daily use can reveal problems that are difficult to notice from drawings or statistics. At the same time, local experience should not automatically decide every issue; planners must also consider safety, accessibility, cost, and the needs of people who have not yet begun using the space. Good decisions emerge when different kinds of evidence are examined together.',qs:[
+Q('What was the planners’ original idea about the benches?',['They wanted to add more of them','They planned to remove some of them','They intended to move them indoors','They had already replaced them'],1),
+Q('Why did residents oppose the original plan?',['The benches were expensive','The square was too small for events','Different people depended on the benches in daily life','They wanted the square to become a parking area'],2),
+Q('What does “these experiences” refer to?',['The planners’ professional training','The residents’ everyday use of the square','The history of the town','The cost of construction'],1),
+Q('Which statement best expresses the author’s view?',['Experts should make every decision alone','Local opinions should always be followed without question','Public design should combine professional knowledge with users’ experiences','Statistics are more reliable than all other evidence'],2),
+Q('Why does the author mention people who have not yet begun using the space?',['To show that current users are unimportant','To explain why planning must consider a wider range of needs','To argue that the square should be closed','To suggest that future users cannot be considered'],1),
+SA('語句補充','本文中の “meet their needs” に最も近い意味を日本語で答えなさい。',['必要を満たす','要求に応える','ニーズを満たす'],'直前の public space の利用者について述べています。'),
+SA('内容説明','住民の意見を聞いたことで、計画担当者の広場に対する理解はどのように変化したか。日本語で簡潔に答えなさい。',['広場をイベントのためだけでなく日常生活を支える場所として捉え直した','日常生活を支える場所として捉え直した'],'ベンチの役割と広場の目的の変化をまとめます。'),
+WR('英作文','公共の場所を計画するとき、専門家の意見と利用者の意見のどちらを重視すべきか。両方の役割に触れ、理由と具体例を含めて英語で5文以上書きなさい。',['自分の立場が明確である','専門家と利用者の双方に触れている','理由と具体例がある','5文以上で論理的につながっている'],'主張・理由・具体例・反対側への配慮・英文の正確さを確認します。')]}],
+'国語': [
+{title:'論説文読解：記録することと理解すること',passage:'私たちは、出来事を記録すれば、それを理解したことになると考えがちである。数字や文章、写真によって情報を残すことは、記憶の曖昧さを補い、他者と事実を共有するうえで大きな力を持つ。しかし、記録は現実そのものではない。何を記録の対象に選び、どの単位で整理し、何を省くかという判断が、必ずそこに含まれている。たとえば、学校の活動を参加人数だけで評価すれば、参加者が何を学び、どのような関係を築いたかは見えにくくなる。反対に、個々の感想だけを集めても、活動全体にどのような傾向があったのかを捉えることは難しい。つまり、数値か経験かのどちらか一方を選べばよいのではない。異なる性質を持つ情報を照らし合わせ、それぞれが示すことと示さないことを区別する必要がある。理解とは、情報を多く集めることだけではなく、情報が生まれた条件や、そこに含まれる限界を考える営みでもある。記録を疑うことは、記録を無意味だと退けることではない。むしろ、記録をより適切に用いるために、その成り立ちを確かめることなのである。',qs:[
+SA('本文抜き出し','記録に含まれる判断として、筆者が挙げている三つの行為を本文から抜き出しなさい。',['何を記録の対象に選び、どの単位で整理し、何を省くか'],'記録の性質を説明する段落にあります。'),
+WR('理由説明','参加人数だけで学校の活動を評価すると、活動の実態を十分に捉えられないのはなぜか。本文に即して60字以内で説明しなさい。',['参加人数では学びや人間関係が見えにくいこと','人数という数値だけでは活動の質を捉えられないこと'],'数値で分かることと分からないことを区別します。'),
+Q('筆者が「数値か経験かのどちらか一方を選べばよいのではない」と述べる理由として最も適切なものはどれか。',['数値は常に誤りで、経験だけが正しいから','異なる情報にはそれぞれ異なる長所と限界があるから','記録を残すこと自体に意味がないから','情報は多ければ多いほど理解できるから'],1),
+SA('語句','本文中の「照らし合わせ」の意味として最も適切なものを答えなさい。',['比べて検討する','比較して検討する'],'複数の情報を相互に比べる意味です。'),
+WR('要旨','筆者が考える「記録を適切に用いること」の意味を、70字以内でまとめなさい。',['記録が現実そのものではないこと','記録の条件や限界を考えること','異なる性質の情報を照合すること'],'記録を否定するのではなく、限界を踏まえて活用する主張をまとめます。'),
+Q('本文の構成として最も適切なものはどれか。',['記録の利点を示した後、その限界を具体例で説明し、活用の姿勢を述べる','反対意見を紹介した後、筆者の体験だけで結論づける','歴史的事実を年代順に並べ、原因を説明する','問題の解決策を列挙した後、すべてを否定する'],0)]},
+{title:'小説読解：選択の理由',passage:'駅前の掲示板には、町の古い写真が何枚も並べられていた。写真展を準備してきた真帆は、最後の一枚をどこに置くか決められずにいた。祖父が写っている写真を中央に置けば、家族にとっては特別な展示になる。しかし、町の人々の記憶を集めるという企画の目的から考えると、それが最もふさわしいとは限らない。隣で作業していた同級生の悠人は、「どの写真が一番大切かは、見る人によって違うんじゃない」と言った。真帆は返事をせず、写真の裏に書かれた日付をもう一度確かめた。そこには、祖父の名前だけでなく、当時の商店街の店名も記されていた。祖父の写真は家族だけの思い出ではなく、町の変化を伝える資料にもなり得る。そう気付いたとき、真帆は写真を中央ではなく、商店街の変遷を示す写真の隣に置くことにした。展示を見た人が、写真の中の人だけでなく、その周囲に広がっていた暮らしにも目を向けてくれればよいと思った。',qs:[
+WR('心情説明','真帆が祖父の写真を中央に置くことをためらった理由を、企画の目的に触れて50字以内で説明しなさい。',['家族にとって特別な写真でも、町の記憶を集める企画全体に最適とは限らないと考えた','企画全体の目的に合うか迷った'],'個人的な思いと企画の目的の対比に注目します。'),
+SA('本文抜き出し','写真が町の資料にもなり得ると真帆が気付くきっかけとなった、写真の裏に記されていたものを二つ答えなさい。',['祖父の名前と当時の商店街の店名','祖父の名前、当時の商店街の店名'],'写真の裏に書かれた内容を確認します。'),
+Q('悠人の発言が真帆に与えた影響として最も適切なものはどれか。',['写真展を中止する決心をさせた','写真の価値を一つの基準だけで決めない見方を促した','祖父の写真を展示から外すよう促した','写真の年代を調べる必要がないと気付かせた'],1),
+WR('表現・心情','最後の一文から読み取れる真帆の願いを、本文全体との関係を踏まえて説明しなさい。',['写真の人物だけでなく町の暮らしや変化にも関心を向けてほしい','展示を通じて町の記憶を共有したい'],'結末の願いを企画の目的に結びつけます。')]}],
+'数学': [{title:'整数・式の値・根号の融合',passage:'以下の問いに答えなさい。必要な場合は、途中の考え方も記述すること。',qs:[
+Q('二次方程式 x²−7x+8=0 の2解を α、β とするとき、α²+β² の値はどれか。',['33','41','49','57'],0),
+Q('x+1/x=4 のとき、x²+1/x² の値を求めなさい。',['12','14','16','18'],1),
+SA('整数','整数 n について n²+n が必ず偶数となる理由を、連続する整数の性質を用いて説明しなさい。',['連続する二整数の積であり、一方は必ず偶数','連続する整数の一方が偶数'],'n(n+1) と因数分解して考えます。'),
+Q('√(7+4√3) を a+b√3（a,bは整数）と表すとき、a+b の値はどれか。',['2','3','4','5'],1),
+WR('整数条件','2以上の整数 n について n²+2n が合成数となることを証明しなさい。',['n²+2n=n(n+2)と因数分解している','nが2以上なので両因子が1より大きいと示している','素数にならない結論を論理的に述べている'],'n(n+2) の因数の大きさに注目します。'),
+SA('式の利用','a+b=6、ab=5 のとき a³+b³ の値を求めなさい。',['126'],'a³+b³=(a+b)³−3ab(a+b) を利用します。')]}]
+};
+for (const subject of ['英語','国語','数学']) {
+ const groups=privateAdvanced[subject];
+ const target=data['private'][subject];
+ const currentCount=target.reduce((n,g)=>n+g.qs.length,0);
+ let room=Math.max(0,38-currentCount);
+ for(const group of groups){if(!room)break;const take=group.qs.slice(0,room);if(take.length){target.push({...group,qs:take});room-=take.length;}}
+}
+// 難関私立は全小問を2～4点に設定し、合計100点に正規化する。
+if(data['private']){
+ for(const subject of ['数学','英語','国語']){
+  // 1つの大問に問題を詰め込みすぎず、5問前後ごとに独立した大問へ分ける。
+  const divided=[];
+  for(const g of data['private'][subject]){
+   for(let i=0;i<g.qs.length;i+=6){
+    const part=g.qs.slice(i,i+6);
+    divided.push({...g,title:i===0?g.title:`${g.title}・発展${Math.floor(i/6)+1}`,qs:part});
+   }
+  }
+  data['private'][subject]=divided;
+  const qs=data['private'][subject].flatMap(g=>g.qs);
+  const n=qs.length;
+  if(n>=34 && n<=40){
+   let remaining=100-2*n;
+   // 作文・証明・長い記述を優先して4点、残りを3点・2点に配分。
+   for(const q of qs){q.points=2;}
+   for(const q of qs){if(remaining>=2 && (q.type==='writing' || /証明|英作文|論述|要約/.test(q.kind||''))){q.points=4;remaining-=2;}}
+   for(const q of qs){if(remaining>0 && q.points===2){q.points=3;remaining--;}}
+   // 念のため合計を100点に調整（全問2～4点を維持）。
+   let diff=100-qs.reduce((a,q)=>a+q.points,0);
+   for(const q of qs){if(diff>0 && q.points<4){q.points++;diff--;} else if(diff<0 && q.points>2){q.points--;diff++;}}
+  }
+ }
+}
 // 各テストの大問番号・配点を表示するためのメタデータを補う。
+
+
+// 図表を読み取って解く資料問題（全コース共通の追加大問）
+const visualSvg = {
+ math: `<svg viewBox="0 0 520 210" role="img" aria-label="平行線を含む相似な三角形"><path d="M70 175 L220 25 L370 175 Z" fill="#eef2ff" stroke="#3456b4" stroke-width="3"/><path d="M145 100 L310 100" stroke="#d45b43" stroke-width="3"/><path d="M145 100 L220 25 M310 100 L220 25" stroke="#3456b4" stroke-width="2"/><text x="55" y="193" font-size="17" fill="#202944">A</text><text x="215" y="18" font-size="17" fill="#202944">B</text><text x="374" y="193" font-size="17" fill="#202944">C</text><text x="132" y="96" font-size="16" fill="#202944">D</text><text x="315" y="96" font-size="16" fill="#202944">E</text><text x="88" y="85" font-size="16" fill="#202944">BD=6</text><text x="300" y="145" font-size="16" fill="#202944">BE=9</text><text x="205" y="120" font-size="16" fill="#b64b37">DE ∥ AC</text></svg>`,
+ science: `<svg viewBox="0 0 520 210" role="img" aria-label="電池と並列につないだ二つの豆電球の回路"><path d="M75 55 H445 V155 H75 Z" fill="none" stroke="#3456b4" stroke-width="4"/><path d="M260 55 V95 M260 115 V155" stroke="#3456b4" stroke-width="4"/><circle cx="260" cy="105" r="22" fill="#fff4d8" stroke="#d49a22" stroke-width="3"/><path d="M246 91 L274 119 M274 91 L246 119" stroke="#d49a22" stroke-width="2"/><path d="M75 95 V115" stroke="#3456b4" stroke-width="4"/><path d="M60 95 H90 M65 115 H85" stroke="#202944" stroke-width="3"/><text x="28" y="82" font-size="15" fill="#202944">電池</text><text x="292" y="110" font-size="16" fill="#202944">豆電球</text><text x="190" y="35" font-size="15" fill="#202944">回路図（模式図）</text></svg>`,
+ social: `<svg viewBox="0 0 520 220" role="img" aria-label="地域別の年間降水量の棒グラフ"><path d="M65 20 V175 H475" stroke="#34415e" stroke-width="2" fill="none"/><g fill="#6483d8"><rect x="110" y="75" width="55" height="100"/><rect x="215" y="45" width="55" height="130"/><rect x="320" y="95" width="55" height="80"/></g><g font-size="15" fill="#202944" text-anchor="middle"><text x="137" y="195">A地域</text><text x="242" y="195">B地域</text><text x="347" y="195">C地域</text><text x="137" y="66">1000</text><text x="242" y="36">1300</text><text x="347" y="86">800</text></g><text x="20" y="18" font-size="14" fill="#202944">降水量（mm）</text></svg>`,
+ english: `<svg viewBox="0 0 520 190" role="img" aria-label="学校行事の時刻表"><rect x="35" y="25" width="450" height="140" rx="8" fill="#fff" stroke="#9aa8c8" stroke-width="2"/><path d="M35 70 H485 M35 115 H485 M170 25 V165" stroke="#9aa8c8" stroke-width="2"/><g font-size="18" fill="#202944"><text x="55" y="55">Time</text><text x="190" y="55">Activity</text><text x="55" y="100">9:00</text><text x="190" y="100">Meet at school</text><text x="55" y="145">10:30</text><text x="190" y="145">Visit the museum</text></g></svg>`,
+ japanese: `<svg viewBox="0 0 520 180" role="img" aria-label="文章の論理展開を示す図"><rect x="18" y="55" width="130" height="65" rx="10" fill="#eef2ff" stroke="#5874c7" stroke-width="2"/><rect x="195" y="55" width="130" height="65" rx="10" fill="#eef2ff" stroke="#5874c7" stroke-width="2"/><rect x="372" y="55" width="130" height="65" rx="10" fill="#e9f5ef" stroke="#4c9874" stroke-width="2"/><path d="M148 87 H190 M325 87 H367" stroke="#34415e" stroke-width="3"/><path d="M182 80 L190 87 L182 94 M359 80 L367 87 L359 94" stroke="#34415e" stroke-width="3" fill="none"/><g font-size="17" fill="#202944" text-anchor="middle"><text x="83" y="95">問題提起</text><text x="260" y="95">具体例</text><text x="437" y="95">筆者の主張</text></g></svg>`
+};
+function visualQuestionGroups(level){
+ const grade = level==='all'?'中学総合':level==='private'?'発展':`中${level}`;
+ const mathQs = level==='private'
+  ? [Q('図でDE∥AC、BD=6、DA=4、BE=9のとき、BCの長さはどれか。',['12','13','15','18'],2),Q('△BDEと△BACが相似である根拠として適切なものはどれか。',['三辺が等しい','二組の角がそれぞれ等しい','面積が等しい','一辺だけが等しい'],1)]
+  : [Q('図でDE∥AC、BD=6、DA=4、BE=9のとき、BCの長さはどれか。',['12','13','15','18'],2),Q('△BDEと△BACが相似である理由として適切なものはどれか。',['平行線の錯角などにより二組の角が等しい','三辺がすべて等しい','二つの三角形の面積が等しい','一つの角だけが等しい'],0)];
+ const scienceQs = [Q('図の豆電球を含む回路について、図が表しているものとして最も適切なのはどれか。',['電池と豆電球を含む回路','水の循環','光の反射','地層の重なり'],0),Q('回路図を使う利点として最も適切なのはどれか。',['部品の色を正確に示せる','つなぎ方を簡潔な記号や線で表せる','実物の大きさが分かる','電池の重さが分かる'],1)];
+ const socialQs = [Q('図の三地域のうち、年間降水量が最も多いのはどこか。',['A地域','B地域','C地域','同じ'],1),Q('B地域の降水量はA地域より何mm多いか。',['200mm','300mm','400mm','500mm'],1)];
+ const englishQs = [Q('According to the schedule, where do students meet at 9:00?',['At the museum','At school','At the station','At the park'],1),Q('What do students do at 10:30?',['Have lunch','Play soccer','Visit the museum','Go home'],2)];
+ const japaneseQs = [Q('図の「具体例」に当たる部分の役割として最も適切なのはどれか。',['筆者の主張を否定する','問題提起を具体的に説明する','文章の題名を示す','結論と無関係な情報を加える'],1),Q('説明文を読むとき、筆者の主張を捉えるうえで特に注目したい部分はどれか。',['具体例だけ','接続語や結論部分','段落の文字数','漢字の画数'],1)];
+ const make=(title,passage,diagram,qs)=>({title,passage,diagram,qs});
+ return [
+  make(`${grade}・図形資料の読解`, '図のように、△ABCの辺AB上にD、辺BC上にEをとり、DE∥ACとする。図の条件を用いて答えなさい。',visualSvg.math,mathQs),
+  make(`${grade}・実験／回路資料`, '次の模式図は、電池と豆電球を導線でつないだ回路を表している。図の読み取りについて答えなさい。',visualSvg.science,scienceQs),
+  make(`${grade}・統計資料の読み取り`, '次の棒グラフは、三つの地域の年間降水量を表したものである。数値を読み取って答えなさい。',visualSvg.social,socialQs),
+  make(`${grade}・英文資料の読解`, '次の予定表を見て、質問に英語で答えなさい。',visualSvg.english,englishQs),
+  make(`${grade}・文章構成の読解`, '次の図は、説明文の基本的な論理展開を模式的に示したものである。文章の構成について答えなさい。',visualSvg.japanese,japaneseQs)
+ ];
+}
 
 function normAnswer(v){return String(v??'').normalize('NFKC').replace(/[\s　。、．，,]/g,'').toLowerCase();}
 function setShortAnswer(id,value){answers[id]=value;updateProgress();}
@@ -964,7 +1061,7 @@ function chooseSubject(subject){document.getElementById('subject').value=subject
 function renderSubjectCards(){const s=document.getElementById('subject').value,host=document.getElementById('subjectCards');const icons={'英語':'🌐','国語':'📖','数学':'📐','理科':'🔬','社会':'🌏'};host.innerHTML=[...document.getElementById('subject').options].map(o=>`<button type="button" class="subject-card ${o.value===s?'selected':''}" onclick="chooseSubject('${o.value}')"><span class="subject-icon">${icons[o.value]||'📚'}</span><strong>${o.value}</strong></button>`).join('');}
 function updateSubjects(){const l=document.getElementById('level').value,s=document.getElementById('subject');const allowed=l==='private'?['数学','英語','国語']:['英語','国語','数学','理科','社会'];const old=s.value;s.innerHTML=allowed.map(x=>`<option>${x}</option>`).join('');if(allowed.includes(old))s.value=old;else s.value=allowed[0];document.getElementById('levelHint').textContent=l==='private'?'難関私立：数学・英語・国語の3教科から選択できます。思考力・読解力を問う高難度問題です。':l==='all'?'到達度：中1〜中3の重要事項を横断する総合問題です。':`中${l}：中${l}までの学習内容を中心に、基礎から応用まで出題します。`;if(document.getElementById('subjectCards'))renderSubjectCards();}
 let current=[],answers={},currentSubject='',currentLevel='',timerInterval=null,timeLeft=0;
-function start(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}const l=document.getElementById('level').value,s=document.getElementById('subject').value;currentLevel=l;currentSubject=s;let entries=[];if(l==='1'&&s==='英語')entries=data['1']['英語'];else if(data[l]&&data[l][s])entries=data[l][s];else if(extra[l]&&extra[l][s])entries=[{title:`${s} 総合問題`,passage:'次の各問いに答えなさい。',qs:extra[l][s]}];if(!entries.length){alert('この教科の問題は準備中です。');return;}current=entries;answers={};document.getElementById('setup').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');document.getElementById('tagLevel').textContent=l==='all'?'中学到達度':l==='private'?'難関私立':`中学${l}年`;document.getElementById('tagSubject').textContent=s;const total=current.reduce((a,p)=>a+p.qs.length,0);document.getElementById('examTitle').textContent=`${s} テスト（${total}問）`;document.getElementById('count').textContent='選択・入力・記述など、問題ごとの指示に従って解答してください。';let out='',n=0;current.forEach((p,pi)=>{const groupPoints=p.weight!=null?p.weight:(100/current.length);out+=`<div class="q big-question"><h2>大問${jpNum(pi+1)}　${p.title}</h2><span class="tag">配点 ${(Math.round(groupPoints*10)/10)}点</span>${p.passage?`<div class="passage">${p.passage}</div>`:''}`;p.qs.forEach((q,qi)=>{let id=`${pi}-${qi}`;out+=`<div class="q"><div class="qtitle">問${qi+1}　${q.q}</div>${q.kind?`<span class="tag">${q.kind}</span>`:''}`;if(q.type==='short'){out+=`<input class="written-answer" type="text" placeholder="${q.kind==='空欄補充'?'空欄に入る語句を入力':'解答を入力'}" oninput="setShortAnswer('${id}',this.value)" style="width:100%;padding:12px;border:1px solid #d8deed;border-radius:10px;font:inherit">`;}else if(q.type==='writing'){out+=`<textarea class="written-answer" rows="5" placeholder="ここに文章を書いてください" oninput="setWritingAnswer('${id}','text',this.value)" style="width:100%;padding:12px;border:1px solid #d8deed;border-radius:10px;font:inherit"></textarea><div class="rubric-box"><div class="rubric-title">採点基準（満たしている項目にチェックすると部分点が加算されます）</div><div class="muted" style="margin-bottom:8px">各項目を個別に評価します。内容の正しさは採点者が確認してください。</div><div class="options">${q.rubric.map((r,ri)=>`<label class="opt"><input type="checkbox" onchange="setWritingCheck('${id}',${ri},this.checked)"> ${r}</label>`).join('')}</div></div>`;}else{out+=`<div class="options">${q.opts.map((v,i)=>`<label class="opt"><input type="radio" name="${id}" value="${i}" onchange="answers['${id}']=${i};updateProgress()"> ${'ABCD'[i]}. ${v}</label>`).join('')}</div>`;}out+='</div>';});out+='</div>'});document.getElementById('questions').innerHTML=out;updateProgress();
+function start(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}const l=document.getElementById('level').value,s=document.getElementById('subject').value;currentLevel=l;currentSubject=s;let entries=[];if(l==='1'&&s==='英語')entries=data['1']['英語'];else if(data[l]&&data[l][s])entries=data[l][s];else if(extra[l]&&extra[l][s])entries=[{title:`${s} 総合問題`,passage:'次の各問いに答えなさい。',qs:extra[l][s]}];const visual=visualQuestionGroups(l).filter(g=>g.title.includes(({ '数学':'図形資料','理科':'実験／回路','社会':'統計資料','英語':'英文資料','国語':'文章構成'}[s]||'__none__')));entries=entries.concat(visual);while(entries.reduce((n,g)=>n+g.qs.length,0)>40){let idx=entries.length-2;while(idx>=0&&entries[idx].qs.length===0)idx--;if(idx<0)break;entries[idx].qs.pop();}if(l==='private'){const allQ=entries.flatMap(g=>g.qs);allQ.forEach(q=>q.points=2);let remain=100-allQ.length*2;for(const q of allQ){if(remain>=2&&q.type==='writing'){q.points=4;remain-=2;}}for(const q of allQ){if(remain>0&&q.points===2){q.points=3;remain--;}}}if(!entries.length){alert('この教科の問題は準備中です。');return;}current=entries;answers={};document.getElementById('setup').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');document.getElementById('tagLevel').textContent=l==='all'?'中学到達度':l==='private'?'難関私立':`中学${l}年`;document.getElementById('tagSubject').textContent=s;const total=current.reduce((a,p)=>a+p.qs.length,0);document.getElementById('examTitle').textContent=`${s} テスト（${total}問）`;document.getElementById('count').textContent='選択・入力・記述など、問題ごとの指示に従って解答してください。';let out='',n=0;current.forEach((p,pi)=>{const groupPoints=currentLevel==='private'?p.qs.reduce((a,q)=>a+(q.points||0),0):(p.weight!=null?p.weight:(100/current.length));out+=`<div class="q big-question"><h2>大問${jpNum(pi+1)}　${p.title}</h2><span class="tag">配点 ${(Math.round(groupPoints*10)/10)}点</span>${p.passage?`<div class="passage">${p.passage}</div>`:''}${p.diagram?`<div class="diagram-panel">${p.diagram}</div>`:''}`;p.qs.forEach((q,qi)=>{let id=`${pi}-${qi}`;out+=`<div class="q"><div class="qtitle">問${qi+1}　${q.q}</div>${q.kind?`<span class="tag">${q.kind}</span>`:''}`;if(q.type==='short'){out+=`<input class="written-answer" type="text" placeholder="${q.kind==='空欄補充'?'空欄に入る語句を入力':'解答を入力'}" oninput="setShortAnswer('${id}',this.value)" style="width:100%;padding:12px;border:1px solid #d8deed;border-radius:10px;font:inherit">`;}else if(q.type==='writing'){out+=`<textarea class="written-answer" rows="5" placeholder="ここに文章を書いてください" oninput="setWritingAnswer('${id}','text',this.value)" style="width:100%;padding:12px;border:1px solid #d8deed;border-radius:10px;font:inherit"></textarea><div class="rubric-box"><div class="rubric-title">採点基準（満たしている項目にチェックすると部分点が加算されます）</div><div class="muted" style="margin-bottom:8px">各項目を個別に評価します。内容の正しさは採点者が確認してください。</div><div class="options">${q.rubric.map((r,ri)=>`<label class="opt"><input type="checkbox" onchange="setWritingCheck('${id}',${ri},this.checked)"> ${r}</label>`).join('')}</div></div>`;}else{out+=`<div class="options">${q.opts.map((v,i)=>`<label class="opt"><input type="radio" name="${id}" value="${i}" onchange="answers['${id}']=${i};updateProgress()"> ${'ABCD'[i]}. ${v}</label>`).join('')}</div>`;}out+='</div>';});out+='</div>'});document.getElementById('questions').innerHTML=out;updateProgress();
 const minutes=(l==='private'||s==='英語')?60:50;
 timeLeft=minutes*60;updateTimer();
 timerInterval=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timerInterval);timerInterval=null;grade(true);}},1000);
@@ -993,17 +1090,17 @@ function grade(timeUp=false){
     const ok=a===q.a;fraction=ok?1:0;if(ok)correct++;
     detail=`<b>${ok?'正解':'不正解・未回答'}</b>：${'ABCD'[q.a]}. ${q.opts[q.a]}`;
    }
-   earned+=fraction;
-   const perQuestion=(groupWeights[pi]/weightSum*100)/Math.max(1,p.qs.length);
+   const perQuestion=currentLevel==='private'?(q.points||2):(groupWeights[pi]/weightSum*100)/Math.max(1,p.qs.length);
+   earned+=fraction*(currentLevel==='private'?perQuestion:1);
    const points=(fraction*perQuestion).toFixed(1);
    review+=`<p>${q.q}<br><span class="question-score">得点換算：${points} / ${perQuestion.toFixed(1)}点</span><br>${detail}${q.ex?`<br><span class="muted">解説・採点のポイント：${q.ex}</span>`:''}</p>`;
   });
  });
- const score=Math.round(earned/Math.max(1,total)*100);
+ const score=Math.round(currentLevel==='private'?earned:earned/Math.max(1,total)*100);
  document.getElementById('exam').classList.add('hidden');document.getElementById('result').classList.remove('hidden');
  document.getElementById('score').textContent=`${score} / 100 点`;
  document.getElementById('feedback').textContent=`${timeUp?'制限時間終了。':'採点完了。'}選択・短答の正解 ${correct} 問。記述・作文は採点基準の達成度に応じて部分点を反映しています。`;
- document.getElementById('review').innerHTML=review+`<div class="hint">採点について：大問ごとの配点に従って100点に換算しています。数学は大問一を50点、残りの大問を合計50点に設定しています。記述・作文はチェックされた採点観点の割合で部分点を計算します。正確な内容評価には、模範解答・採点ポイントを確認した人による判断が必要です。</div>`;
+ document.getElementById('review').innerHTML=review+`<div class="hint">採点について：大問ごとの配点に従って100点に換算しています。難関私立は各小問2～4点で合計100点に設定しています。記述・作文はチェックされた採点観点の割合で部分点を計算します。正確な内容評価には、模範解答・採点ポイントを確認した人による判断が必要です。</div>`;
  window.scrollTo(0,0);
 }
 function back(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}document.getElementById('exam').classList.add('hidden');document.getElementById('setup').classList.remove('hidden')}function restart(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}document.getElementById('result').classList.add('hidden');document.getElementById('setup').classList.remove('hidden')}
